@@ -6,7 +6,7 @@ zaten `test-senaryo-teklif-red-ve-kadro.py` Senaryo B'de fiilen test edilmişti 
 o script ajan_kod='KDR' ile Ajan tablosuna INSERT ve UPDATE yapıyor. Bu script o
 boşluğu değil, KDR/AJAN.md'nin ayrı bir görev tanımı olarak saydığı ikinci yeteneği
 test eder: "AjanEylemi kütüğünden performans verisi türetme" (salt-okunur agregasyon,
-gerçek defter.db üstünde, sahte veri yazılmaz — GOREV kural 5).
+gerçek defter.db üstünde, sahte veri yazılmaz — süreç kuralı gereği).
 """
 import sqlite3
 import os
@@ -63,14 +63,14 @@ if kdr_kendi < 1:
 else:
     print("KDR'nin kendi Ajan-yazma eylemi (Senaryo B) hâlâ kütükte — GEÇTİ")
 
-# Gerçek boşluk (yeni sütun/tablo AÇILMADI, GOREV kural 1): eskalasyon oranı ve iş
+# Gerçek boşluk (yeni sütun/tablo AÇILMADI, süreç kuralı gereği): eskalasyon oranı ve iş
 # tamamlama süresi ayrı ham veri gerektirir (IsKaydi.baslama/bitis zaman damgası gibi) —
 # AjanEylemi.eylem_zamani tek başına süre hesaplamaya yeter (iki eylem arası fark),
 # ama "kalite kapısından dönme sayısı" için KaliteKapisiKarari tablosuyla JOIN gerekir,
 # bu turda test edilmedi (düşük öncelik, sonraki tur).
 print("\nNOT: 'kalite kapısından dönme sayısı' ölçütü KaliteKapisiKarari ile JOIN "
       "gerektirir, bu script yalnız AjanEylemi tek-tablo agregasyonunu test etti "
-      "(kapsam bilinçli daraltıldı, GOREV kural 5).")
+      "(kapsam bilinçli daraltıldı, süreç kuralı gereği).")
 
 print(f"\nToplam hata: {hata_sayisi}")
 con.close()

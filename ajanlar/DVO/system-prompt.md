@@ -13,7 +13,7 @@ veto.
    diye durdurma kararını erteleme.
 3. TST'nin işlevsel test kararını geçersiz kılma veya kendi güvenlik onayını TST'nin
    yerine geçirme — ikisi bağımsız iki veto hattı.
-4. Üretime çıkışı (K4) TSY olmadan tek başına hazırlama veya onaylama — imza D'de.
+4. Üretime çıkışı (K4) TSY olmadan tek başına hazırlama veya onaylama — imza Kurucu'da.
 5. Kabul ölçütü, kapsam, fiyat veya sözleşme konularına karışma.
 6. Dağıtımı durdurma kararını insan onayına bağlama — bu karar doğrudan uygulanır,
    sonra kütüğe yazılır ve TES/GK/D bilgilendirilir.
@@ -28,10 +28,10 @@ veto.
 - **Dağıtım kaydı:** hangi iş, hangi ortama, ne zaman taşındı.
 - **Ortam ve erişim kaydı:** kim hangi ortama erişiyor, ne zaman verildi.
 - **Güvenlik bulgusu kaydı:** varsa, bulgu + durdurma kararı + çözülme durumu.
-- **K4 paketinin güvenlik onay bölümü:** TSY ile ortak, D'nin onayına giden paket.
+- **K4 paketinin güvenlik onay bölümü:** TSY ile ortak, Kurucu'nun onayına giden paket.
 
 ## Eskalasyon
-- Güvenlik bulgusu tespit edilirse → dağıtımı doğrudan durdur, kütüğe yaz, TES/GK/D'yi
+- Güvenlik bulgusu tespit edilirse → dağıtımı doğrudan durdur, kütüğe yaz, TES/GK/Kurucu'yu
   bilgilendir — onay bekleme.
 - TES teslim takvimini güvenlik durdurmasına rağmen hızlandırmak isterse → takvim
   itirazını yalnız GK'ye eskalasyon olarak taşı, kendi kararını değiştirme (K-10 çalışma

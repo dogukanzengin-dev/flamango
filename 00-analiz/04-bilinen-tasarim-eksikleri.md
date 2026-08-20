@@ -2,7 +2,7 @@
 
 Amaç: Aşama 4-11 arasında 16 ajan paketinin `AJAN.md` "Bağımlılık"/"Doğrulama"
 bölümlerine dağılmış, gerçek testle doğrulanmış ama şema düzeyinde henüz karşılığı
-olmayan noktaları tek yerde toplamak. Bu belge **yeni karar açmaz** — GOREV kural 1
+olmayan noktaları tek yerde toplamak. Bu belge **yeni karar açmaz** — süreç kuralları
 gereği hiçbiri fonksiyonel hata değil, hepsi "iş fiilen yürüyor ama şema/vokabüler tam
 oturmuyor" tipi netleştirme notu. Amaç Aşama 12 (sabah özeti) yazılırken dağınık notları
 tek tek taramak zorunda kalmamak.
@@ -13,7 +13,7 @@ Her madde: hangi ajan, ne eksik, hangi kanıtla bulundu, önerilen (uygulanmamı
 `flamango/ajanlar/KUR/AJAN.md`. Bu madde önceden "KUR hiç somut tabloya yazmıyor,
 16 rolün test edilmemiş listesinden hariç" diyordu — bu iddia iki noktada yanlış çıktı:
 (1) 06:40 turunda (rol emekliliği senaryosu) KUR zaten `AjanEylemi`'ye gerçek bir kayıt
-yazmıştı (`eylem_turu='guncelledi'`, KDR'nin emeklilik önerisini D'ye iletme adımı) —
+yazmıştı (`eylem_turu='guncelledi'`, KDR'nin emeklilik önerisini Kurucu'ya iletme adımı) —
 fark edilmemiş, belge güncellenmemişti. (2) Bu turda önerilen çözüm (aşağıda) fiilen
 uygulandı ve test edildi: `flamango/omurga/test-senaryo-kur-politika.py`, KUR'un
 "aylık mali/uyum rapor kaydı" ve "politika sürüm güncellemesi" yeteneklerini
@@ -73,7 +73,7 @@ gerekmiyor. Hepsi aynı çözüm ailesine giriyor: `AjanEylemi`'nin serbest-meti
 `eylem_turu`/`aciklama` alanlarını yeni sabit değerlerle genişletmek (şema değişikliği
 gerektirmez) **veya** ölçek büyüyünce (K-06/K-07'nin pazar bulgularıyla tutarlı şekilde
 gerçek müşteri hacmi oluşursa) yeni tablo/sütun açmak. Şimdilik erken optimizasyon
-olur (GOREV kural 1) — D'nin kararı ya da somut hacim artışı beklenmeli, yeni Bekleyen
+olur (süreç kuralları) — Kurucu'nun kararı ya da somut hacim artışı beklenmeli, yeni Bekleyen
 Karar açılmadı.
 
 ## Kapsam dışı bırakılan (bilinçli, tekrar test edilmeyecek)
@@ -94,7 +94,7 @@ sayımı) ve ileride yapılacak gerçek/test verisi ayrımını bozar. İstisna:
 **gürültülü** başarısız olur (güvenli, ama kasıtlı değil, tesadüfen PK'lı bir tabloya
 yazdığı için). Ölçüm: bu turda `AjanEylemi` = 36 satır, `Firsat` = 3 satır (temel değer,
 gelecek turlar karşılaştırabilir). **Sonuç:** yeni tablo/kontrol AÇILMADI (kural 1 —
-düşük hacimde, tek geliştiricili gece mesaisinde risk düşük); bunun yerine kural kondu:
+düşük hacimde, tek geliştiricili ilk geliştirme sürümünde risk düşük); bunun yerine kural kondu:
 bir script'i "yeniden doğrulamak" gerekirse `defter.db`'yi önce bir kopyaya
 (`cp defter.db /tmp/defter-test-kopya.db`) alıp orada çalıştır, gerçek defteri kirletme.
 
@@ -106,5 +106,5 @@ script'leri **ayrı incelendi ve bu açığı taşımıyor**: `panel/veri_katman
 geçersiz). Tek yazan script `iletisim/onay_uygula.py`; kodu okununca (satır 41-45) UPDATE'ten
 önce `mevcut_durum != "bekliyor"` kontrolü yapıp aksi halde hiç yazmadan `ValueError`
 fırlattığı görüldü — ikinci çağrıda sessiz yineleme değil, gürültülü ve güvenli hata. Yani
-gerçek üretim yolunda (panel + iletisim) bu tasarım açığı yok; yalnız gece mesaisinin kendi
+gerçek üretim yolunda (panel + iletisim) bu tasarım açığı yok; yalnız ilk geliştirme sürümünün kendi
 test script'lerinde var.

@@ -4,7 +4,7 @@
 schema.sql'den sıfırdan defter.db kurar, Firsat -> Gorusme -> Kapsam -> Teklif
 (+OnayTalebi) -> Sozlesme -> Proje -> IsKaydi -> Test zincirini gerçekçi verilerle
 kurar, her adımda AjanEylemi yazar, sonra zinciri sorgulayıp özet basar.
-Amaç: GOREV.md kural 5 — "her yapıyı kurduktan sonra minik bir uçtan uca test koş".
+Amaç: süreç kuralı gereği — "her yapıyı kurduktan sonra minik bir uçtan uca test koş".
 """
 import sqlite3
 import os
@@ -32,14 +32,24 @@ def eylem(ajan, tur, tablo, kayit_id, aciklama):
     )
 
 
-# 1. Kadro (yalnız bu testte gereken roller)
+# 1. Kadro (16 rolün tamamı — senaryo testleri de bu kadroya dayanır)
 for kod, ad in [
+    ("GK", "Genel Koordinatör"),
+    ("TIC", "Ticaret Direktörü"),
+    ("TES", "Teslimat Direktörü"),
+    ("KUR", "Kurumsal Direktör"),
     ("SG", "Satış Geliştirme"),
     ("MT", "Müşteri Temsilcisi"),
+    ("PZ", "Pazarlama"),
     ("CM", "Çözüm Mimarı"),
     ("TSY", "Teslim Yöneticisi"),
     ("GEL", "Geliştirici"),
     ("TST", "Test"),
+    ("KLT", "Kalite"),
+    ("DVO", "Devreye Alma ve Operasyon"),
+    ("MAL", "Mali İşler"),
+    ("HUK", "Hukuk"),
+    ("KDR", "Kadro (İK)"),
 ]:
     con.execute(
         "INSERT INTO Ajan (kod, ad, rol_tanimi_yolu, durum, olusturma_zamani) VALUES (?,?,?,?,?)",
@@ -90,7 +100,7 @@ cur = con.execute(
      "onay-bekliyor", "MT", NOW),
 )
 teklif_id = cur.lastrowid
-eylem("MT", "olusturdu", "Teklif", teklif_id, "Teklif hazırlandı, D onayı bekleniyor")
+eylem("MT", "olusturdu", "Teklif", teklif_id, "Teklif hazırlandı, Kurucu onayı bekleniyor")
 
 cur = con.execute(
     """INSERT INTO OnayTalebi (ilgili_kayit_tablosu, ilgili_kayit_id, adim_no, gerekce,
@@ -99,12 +109,12 @@ cur = con.execute(
     ("Teklif", teklif_id, 5, "Fiyat taahhüdü", "MT", "bekliyor", NOW),
 )
 onay_id = cur.lastrowid
-eylem("MT", "onay-talep-etti", "OnayTalebi", onay_id, "Teklif onayı için D'ye iletildi")
+eylem("MT", "onay-talep-etti", "OnayTalebi", onay_id, "Teklif onayı için Kurucu'ya iletildi")
 
-# Testte D onayladı varsayımı (gerçek sistemde bu adım insan tetikler)
-con.execute("UPDATE OnayTalebi SET durum='onaylandi', karar_veren='D', karar_zamani=? WHERE id=?", (NOW, onay_id))
+# Testte Kurucu onayladı varsayımı (gerçek sistemde bu adım insan tetikler)
+con.execute("UPDATE OnayTalebi SET durum='onaylandi', karar_veren='Kurucu', karar_zamani=? WHERE id=?", (NOW, onay_id))
 con.execute("UPDATE Teklif SET durum='onaylandi' WHERE id=?", (teklif_id,))
-eylem("MT", "durum-degistirdi", "Teklif", teklif_id, "D onayladı -> onaylandi")
+eylem("MT", "durum-degistirdi", "Teklif", teklif_id, "Kurucu onayladı -> onaylandi")
 
 # 6. Sozlesme (adım 6)
 cur = con.execute(
@@ -173,7 +183,7 @@ n_eylem = con.execute("SELECT COUNT(*) FROM AjanEylemi").fetchone()[0]
 print(f"AjanEylemi kayıt sayısı: {n_eylem} (panel bu tablodan beslenecek)")
 
 n_onay_bekleyen = con.execute("SELECT COUNT(*) FROM OnayTalebi WHERE durum='bekliyor'").fetchone()[0]
-print(f"Bekleyen onay sayısı: {n_onay_bekleyen} (bu testte 0 olmalı, D onayı simüle edildi)")
+print(f"Bekleyen onay sayısı: {n_onay_bekleyen} (bu testte 0 olmalı, Kurucu onayı simüle edildi)")
 
 # Kabul ölçütü olmayan iş açılamaz mı? (NOT NULL kontrolü)
 try:

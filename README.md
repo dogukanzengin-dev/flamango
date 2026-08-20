@@ -4,10 +4,6 @@
 satış, hukuk, geliştirme, kalite, İK...) bir hizmet şirketinin tamamını ajan kadrosuyla
 modelleyen, ortak bir defter (SQLite) üzerinde çalışan açık kaynak çerçeve.
 
-*An open-source scaffold for running a services company with a staff of AI agents:
-16 role-defined agent packages, a shared SQLite ledger, approval-gate workflow and a
-model-agnostic runner (Claude, OpenAI, Gemini, Ollama or any OpenAI-compatible endpoint).
-Docs are currently in Turkish; contributions welcome.*
 
 ## Ne var?
 

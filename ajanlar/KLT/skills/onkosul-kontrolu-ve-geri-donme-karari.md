@@ -20,7 +20,7 @@ hemen sonra, tasarıma göre) — kayıt tipi fark etmeksizin.
 ## Sık hata: içeriğe kayma
 Önkoşul kontrolü yaparken kaydın içeriğini değerlendirme isteği doğabilir (örn. "bu teklif
 fiyatı düşük görünüyor"). Bu KLT'nin işi değil — yalnız süreç kuralına uyum kontrol edilir.
-İçerik/teknik doğruluk TST'nin, iş kararı ilgili rolün/D'nin alanıdır. İçerik yorumu
+İçerik/teknik doğruluk TST'nin, iş kararı ilgili rolün/Kurucu'nun alanıdır. İçerik yorumu
 sızarsa KLT.md'deki TST/KLT ayrımı bozulur.
 
 ## Bağlantı

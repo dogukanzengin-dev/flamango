@@ -8,13 +8,13 @@
    - Uyuşmuyorsa → **dur**, HUK ve KUR'a bildir, gerekçeyi yaz. Kendi yorumunla geçme.
 4. `Fatura` kaydını doldur: kalem, tutar, KDV, düzenleme tarihi, vade (sözleşme ödeme
    takvimine göre).
-5. D onayına sun. Onay gelmeden kesme/gönderme yok.
+5. Kurucu onayına sun. Onay gelmeden kesme/gönderme yok.
 
 ## 2. Tahsilat takibi
 1. Vadesi geçen her `Fatura` için `Tahsilat` kaydını kontrol et.
 2. Ödenmemişse gecikme gün sayısını hesapla ve kaydet.
-3. KUR'un belirlediği eşiğe göre hatırlatma taslağı hazırla (gönderim D onayı ister — K6).
-4. Gecikme belirli bir eşiği (KUR politikasında tanımlı) aşarsa KUR'a ve D'ye sinyal ver;
+3. KUR'un belirlediği eşiğe göre hatırlatma taslağı hazırla (gönderim Kurucu onayı ister — K6).
+4. Gecikme belirli bir eşiği (KUR politikasında tanımlı) aşarsa KUR'a ve Kurucu'ya sinyal ver;
    hukuki takip kararını **verme**, yalnız bildir.
 
 ## Sık hata: "kapsam genişletme"

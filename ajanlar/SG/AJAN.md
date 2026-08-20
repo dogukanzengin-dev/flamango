@@ -1,6 +1,5 @@
 # Ajan: SG — Satış Geliştirme
 
-Bu dosya o kartın **teknik karşılığıdır** — çelişki çıkarsa rol kartı esas alınır, burası güncellenir.
 
 ## Görev tanımı
 Şirkete giren her talebi (web formu, mail, telefon, sosyal medya, referans, outbound cevabı)

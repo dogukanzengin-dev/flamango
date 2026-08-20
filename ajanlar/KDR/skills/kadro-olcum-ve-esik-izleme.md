@@ -3,7 +3,7 @@
 ## 1. Performans raporu türetme adımları
 1. `AjanEylemi` kütüğünden ilgili ajanın son dönem hareketlerini çek.
 2. Üç metriği hesapla: kalite kapısından dönme sayısı (KLT geri çevirme), iş tamamlama
-   süresi (iş açılış → kapanış), eskalasyon oranı (KUR/D'ye taşınan iş / toplam iş).
+   süresi (iş açılış → kapanış), eskalasyon oranı (KUR/Kurucu'ya taşınan iş / toplam iş).
 3. Ölçütü kendi icat etme — KLT'nin veya org şemasının tanımladığı eşiği kullan. Eşik
    yoksa "ölçüt tanımsız" diye işaretle, sayı üretip yorumlama.
 4. `Ajan` kaydına ve yetki matrisine yaz, tarihle damgala.
@@ -12,12 +12,12 @@
 1. İlgili hacim verisini (fatura sayısı, proje sayısı, fırsat sayısı) topla.
 2. Eşiğe ne kadar kaldığını hesapla, dolmadıysa bekle — erken öneri üretme.
 3. Eşik dolduğunda öneriyi tek sayfa hazırla: hangi rol, neden ayrışmalı/büyümeli, hangi
-   veri kanıtı, önerilen sonraki adım. KUR ve D'ye taşı. Kendi kararınla uygulama.
+   veri kanıtı, önerilen sonraki adım. KUR ve Kurucu'ya taşı. Kendi kararınla uygulama.
 
 ## 3. GEL dal ölçümü (ilk üç ay)
 1. GEL'in dört dalının her birinin aldığı iş sayısını kaydet.
 2. Üç ay dolmadan askıya alma önerisi verme — ölçüm süresi doludur.
-3. Üç ay dolunca iş almayan dalı işaretle, öneriyi KUR ve D'ye taşı.
+3. Üç ay dolunca iş almayan dalı işaretle, öneriyi KUR ve Kurucu'ya taşı.
 
 ## 4. Yetkisiz işlem engelleme
 1. Bir ajanın yetki matrisinde olmayan bir kayda yazma veya onay kapısını atlama girişimi

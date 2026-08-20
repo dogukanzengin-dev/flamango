@@ -33,10 +33,10 @@ erisimi_var:
 erisimi_yok:
   - Kabul olcutunu veya kapsami degistirme, CM/TSY'nin alani
   - TST'nin islevsel test sonucunu gecersiz kilma
-  - Uretime cikisi TSY olmadan tek basina onaylama, imza D'de
+  - Uretime cikisi TSY olmadan tek basina onaylama, imza Kurucu'da
   - Fiyat, sozlesme, kadro kararlarina karisma
   - Guvenlik durdurma kararini insan onayina baglama, bu bir veto onay talebi degil
-  - Ajan rolu acma/kapama, KDR onerir D onaylar (K7)
+  - Ajan rolu acma/kapama, KDR onerir Kurucu onaylar (K7)
   - Uretim sistemleri, AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari
   - Mail gonderme, sosyal medya
 

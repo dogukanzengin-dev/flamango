@@ -9,12 +9,12 @@ doğrulandı): mevcut Sozlesme#1 kaydı `olusturan_ajan='TSY'` ile yazılmış.
 ana-is-akisi.md §6 açıkça "Sahip: Sözleşme ve Uyum rolü" (=HUK) diyor —
 TSY'nin bu kaydı açması bir tutarsızlık (muhtemelen Aşama 5'in ilk uçtan uca
 testinde iş akışını hızlı kurmak için basitleştirme yapılmış). Eski kayıt
-GOREV kural 4/11 gereği SİLİNMEDİ (denetim izi, geçmiş test kanıtı) — yalnız
+süreç kuralı gereği SİLİNMEDİ (denetim izi, geçmiş test kanıtı) — yalnız
 bu tutarsızlık ILERLEME.md'ye ve HUK/AJAN.md'ye not düşüldü. Bu test, HUK'un
 GERÇEKTEN bu tabloya doğru şekilde yazabildiğini yeni bir kayıtla kanıtlıyor.
 
 Senaryo: Teklif#3 (kapsam_id=2, durum='onay-bekliyor', K5 OnayTalebi#4
-bekliyor) D tarafından onaylanır -> HUK, Teklif.kapsam_id ile beklenen
+bekliyor) Kurucu tarafından onaylanır -> HUK, Teklif.kapsam_id ile beklenen
 Kapsam#2 arasında çelişki kontrolü yapar (adım 6 kritik kural) -> Sozlesme
 kaydı açar (olusturan_ajan='HUK').
 """
@@ -51,23 +51,23 @@ assert onay[1] == "bekliyor", f"Ön koşul hatalı: {onay}"
 print(f"ÖN KOŞUL DOĞRU — Teklif#3={teklif}, OnayTalebi#{onay[0]}={onay[1]}")
 
 # ---------------------------------------------------------------------------
-# D onaylıyor (K5) — gerçekçi karar, gerekçe kayıtlı
+# Kurucu onaylıyor (K5) — gerçekçi karar, gerekçe kayıtlı
 # ---------------------------------------------------------------------------
 con.execute(
-    "UPDATE OnayTalebi SET durum='onaylandi', karar_veren='D', karar_zamani=? WHERE id=?",
+    "UPDATE OnayTalebi SET durum='onaylandi', karar_veren='Kurucu', karar_zamani=? WHERE id=?",
     (NOW, onay[0]),
 )
 con.execute(
     "UPDATE Teklif SET durum='onaylandi', son_degistiren='TIC', son_degisim_zamani=? WHERE id=3",
     (NOW,),
 )
-eylem("TIC", "durum-degistirdi", "Teklif", 3, "D onayı alındı (OnayTalebi K5), TIC durumu 'onaylandi' işledi ve HUK'a devretti")
+eylem("TIC", "durum-degistirdi", "Teklif", 3, "Kurucu onayı alındı (OnayTalebi K5), TIC durumu 'onaylandi' işledi ve HUK'a devretti")
 
 # ---------------------------------------------------------------------------
 # HUK: adım 6 kritik kural — kapsam-sözleşme çelişki kontrolü
 # Teklif.kapsam_id (2) ile sözleşmeye referans verilecek Kapsam kaydının aynı
 # olduğu doğrulanıyor (gerçek çelişki senaryosu değil — pozitif yol; negatif
-# yol GOREV kural 5 istisnası: bu testte simüle edilmedi çünkü şema düzeyinde
+# yol süreç kuralı gereği istisnası: bu testte simüle edilmedi çünkü şema düzeyinde
 # zaten Teklif.kapsam_id tek bir Kapsam'a FK ile bağlı, çelişki yalnız HUK'un
 # yanlış bir Kapsam id'sini elle seçmesiyle oluşabilir — bu bir süreç hatası,
 # şema onu engellemiyor; bu gerçek bir tasarım açığı, aşağıda not edildi).

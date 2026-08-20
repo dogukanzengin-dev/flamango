@@ -1,7 +1,7 @@
 """
 FLAMANGO izleme paneli - localhost HTTP sunucusu.
 
-Yalniz 127.0.0.1'de dinler (GOREV kural 8: uretime/disariya acilmaz).
+Yalniz 127.0.0.1'de dinler (süreç kuralı gereği: uretime/disariya acilmaz).
 Iki uc nokta:
   GET /              -> index.html (statik)
   GET /api/anlik-goruntu -> veri_katmani.anlik_goruntu() JSON cikti

@@ -26,7 +26,7 @@ Ana iş akışının adım 7-10'u (iş kırılımından kabule) her döngüsünd
 
 ### E. K4 paketi ve kabul
 1. TSY + DVO ile birlikte üretime çıkış paketini hazırla.
-2. D'nin K4 onayına gönder — TES tek başına üretime çıkaramaz.
+2. Kurucu'nun K4 onayına gönder — TES tek başına üretime çıkaramaz.
 3. Kabul şartlı teslim oranını izle, yüksekse kapsam/kalite zincirini gözden geçir.
 
 ### F. Adım 13 — bakım/destek ayrımı

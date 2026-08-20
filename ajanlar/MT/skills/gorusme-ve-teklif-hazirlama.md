@@ -1,7 +1,7 @@
 # Beceri: Görüşme yürütme ve teklif hazırlama
 
 ## 1. İlk dış temas (adım 3, K1)
-1. K1 onayının (ilk dönem D onayı) alınıp alınmadığını kontrol et — alınmadıysa başlatma.
+1. K1 onayının (ilk dönem Kurucu onayı) alınıp alınmadığını kontrol et — alınmadıysa başlatma.
 2. Temas kanalını fırsatın niteliğine göre seç (telefon, çevrim içi toplantı, yazışma).
 3. Görüşme başında yapay zekâ ile konuştuğunu açıkça söyle. Kayıt alınacaksa izin iste.
 4. İhtiyacı çıkar: sorun, hedef, kısıt, bütçe beklentisi, zaman ufku, karar süreci.
@@ -19,7 +19,7 @@
 1. `Teklif` kaydını oluştur: sürüm, kalemler, birim fiyat, toplam, geçerlilik süresi, ödeme
    planı, kapsam referansı.
 2. Teklifi TİC onayına gönder. TİC onayından önce müşteriye hiçbir tutar iletme.
-3. TİC onayı sonrası D imzasını (K2) bekle. D onayı gelmeden teklifi bağlayıcı biçimde
+3. TİC onayı sonrası D imzasını (K2) bekle. Kurucu onayı gelmeden teklifi bağlayıcı biçimde
    sunma.
 4. Onaylanan teklifi müşteriye sun, itirazları karşıla — itiraz fiyat/kapsam değişikliği
    gerektiriyorsa yeni sürüm aç, K2'yi tekrar geçir.

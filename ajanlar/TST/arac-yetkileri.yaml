@@ -35,7 +35,7 @@ erisimi_yok:
   - Is kaydını bir sonraki aşamaya ilerletme (yalnız TSY)
   - Üretim sistemleri: AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları
   - Mail gönderme, sosyal medya, ödeme/finans işlemleri
-  - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + D)
+  - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + Kurucu)
 
 kisitlar:
   - Test ortamı DVO tarafından sağlanmadıysa çalışmaz, eskale eder (system-prompt.md).

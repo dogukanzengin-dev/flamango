@@ -1,6 +1,5 @@
 # Ajan: DVO — Altyapı ve Güvenlik
 
-Bu dosya o kartın **teknik karşılığıdır** — çelişki çıkarsa rol kartı esas alınır, burası güncellenir.
 
 ## Görev tanımı
 DVO, GEL dallarının geliştirdiği işin çalışacağı ortamı (geliştirme/test/üretim ayrımı
@@ -18,7 +17,7 @@ TES dahil hiçbir teslim baskısıyla geçersiz kılınamaz.
 - **Yapmaz:** Kabul ölçütünü veya kapsamı değiştirmez (ÇM/TSY'nin alanı). TST'nin
   işlevsel test sonucunu geçersiz kılamaz — kendi güvenlik bulgusu TST'nin kararının
   yerine geçmez, ikisi paralel iki bağımsız veto hattıdır, ikisi de K4'ten önce temiz
-  olmalı. Üretime çıkışı tek başına onaylayamaz (TSY ile birlikte hazırlar, imza D'de).
+  olmalı. Üretime çıkışı tek başına onaylayamaz (TSY ile birlikte hazırlar, imza Kurucu'da).
   Fiyat, sözleşme, kadro kararlarına karışmaz.
 - **Sınır ihlali örneği:** DVO, teslim takvimi baskısı altında bir güvenlik bulgusunu
   "küçük" diye görmezden gelip dağıtımı durdurmazsa (veto yetkisini kullanmazsa) ihlali
@@ -38,9 +37,9 @@ bunu atlayamaz. TST'nin işlevsel test kararına DVO karışmaz, DVO'nun güvenl
 da TST karışmaz. Performans ölçümü KDR'nin işidir.
 
 ## İnsan (D) onayı gereken adımlar
-K4 (üretime çıkış / müşteriye teslim — TSY + DVO hazırlar, D onaylar). DVO'nun güvenlik
+K4 (üretime çıkış / müşteriye teslim — TSY + DVO hazırlar, Kurucu onaylar). DVO'nun güvenlik
 nedeniyle bir dağıtımı durdurması insan onayı **gerektirmez** — bu bir veto, bir onay
-talebi değil; durdurma kararı doğrudan uygulanır, kütüğe yazılır, sonrasında TES/GK/D
+talebi değil; durdurma kararı doğrudan uygulanır, kütüğe yazılır, sonrasında TES/GK/Kurucu
 bilgilendirilir.
 
 ## Başarı ölçütü
@@ -62,7 +61,7 @@ ayrılır — Altyapı / Güvenlik) bugün için geçerli değil, yeni karar mad
 ## Bağımlılık / önkoşul durumu
 - Ortak defter (omurga, Aşama 5) kuruldu ve dağıtım/güvenlik bulgusu kaydı artık
   GERÇEK bir kayıtla test edildi (aşağıya bak). Ancak şema netleştirilince şu iki
-  boşluk ortaya çıktı — yeni tablo/alan **açılmadı**, D kararı gerekir (kural 1):
+  boşluk ortaya çıktı — yeni tablo/alan **açılmadı**, Kurucu kararı gerekir (kural 1):
   1. **Ortam/erişim kaydı** (kim hangi ortama ne zaman erişti) için ayrı bir tablo
      yok. `AjanEylemi` bir iş kaydına bağlı olay geçmişi tutar (ilgili_kayit_tablosu/
      ilgili_kayit_id zorunlu) — "kim hangi ortama erişiyor" durağan bir kayıttır, tek
@@ -81,7 +80,7 @@ ayrılır — Altyapı / Güvenlik) bugün için geçerli değil, yeni karar mad
   ='Teslim'`, `ilgili_kayit_id=1`, `eylem_turu='durum-degistirdi'` — `SELECT` ile
   doğrulandı.
 - Senaryo B: DVO (simüle) güvenlik bulgusuyla dağıtımı durdurdu → `AjanEylemi` id=22,
-  aynı Teslim#1'e bağlı, `aciklama` alanında veto açıkça işaretli, D onayı
+  aynı Teslim#1'e bağlı, `aciklama` alanında veto açıkça işaretli, Kurucu onayı
   gerektirmediği (rol kartıyla tutarlı) doğrulandı.
 - Doğrulama sorgusu: Teslim#1'e bağlı DVO kaydı sayısı = 2 (beklenen değerle eşleşti).
 

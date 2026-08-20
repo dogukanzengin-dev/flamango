@@ -1,6 +1,5 @@
 # Ajan: GEL — Geliştirici (4 dal: GEL-E, GEL-A, GEL-G, GEL-O)
 
-Bu dosya o kartın **teknik karşılığıdır** — çelişki çıkarsa rol kartı esas alınır, burası güncellenir.
 
 16 rol paketinin tek "dallı" olanı. Dört dal ayrı klasöre bölünmedi — aralarındaki fark
 görev tanımı değil beceri seti/araç zinciri/risk profilidir (TSY'den iş alma, TST'ye
@@ -39,7 +38,7 @@ kritik kural). KLT süreç uygunluğunu (kayıt eksik mi, kod deposuna girmiş m
 denetler, gerekçeli geri çevirebilir. Performans ölçümü KDR'nin işidir.
 
 ## İnsan (D) onayı gereken adımlar
-Yok — adım 8 (geliştirme) serbest akar. Üretime çıkış (K4) TSY + DVO hazırlar, D onaylar;
+Yok — adım 8 (geliştirme) serbest akar. Üretime çıkış (K4) TSY + DVO hazırlar, Kurucu onaylar;
 GEL bu kapıya girmez.
 
 ## Başarı ölçütü (ortak)
@@ -58,7 +57,7 @@ GEL bu kapıya girmez.
 | **Neden ayrı** | Kanıtlı ana yetkinlik: kurumsal/kamu sistemlerine bağlanma, API, veri akışı (AAT/TAKEP entegrasyonlarındaki gerçek iş) | Müşteriye görünen yüz; ayrı beceri seti ve ayrı kabul ölçütleri (görsel/kullanılabilirlik, işlevsellik kadar önemli) | Firmware, IoT, saha donanımı; tamamen farklı araç zinciri ve risk profili (fiziksel donanım, geri alınamaz hatalar) | Müşteriye ajan/otomasyon kuran dal; şirketin kendi ürününü de bu dal geliştirir |
 | **Beceri seti** | API tasarımı/tüketimi, veri tabanı şeması, kimlik doğrulama akışları, üçüncü taraf sistem entegrasyonu | Web/masaüstü arayüz, pano/dashboard tasarımı, kullanılabilirlik (UX — ayrı rol değil bu dalın becerisi, org şeması §6) | Gömülü yazılım, donanım-yazılım arayüzü, saha kurulum/bakım süreçleri | Ajan orkestrasyonu, prompt/skill tasarımı, otomasyon iş akışı kurulumu |
 | **Araç zinciri** | Backend dilleri/çatıları, veritabanı araçları, API test araçları | Frontend çatıları, tasarım/prototip araçları | Firmware derleme/yükleme araçları, donanım test ekipmanı (fiziksel erişim DVO'nun erişim kaydından geçer) | Ajan/LLM araç zinciri (şirketin kendi çalışma biçimiyle aynı altyapı) |
-| **Risk profili** | Veri bütünlüğü ve entegrasyon kesintisi riski | Kullanıcı deneyimi ve erişilebilirlik riski, düşük fiziksel risk | En yüksek — donanım hatası geri alınamaz olabilir, saha erişimi fiziksel güvenlik gerektirir | Ajan otonomisi riski — yanlış yapılandırılmış otomasyon başka rollerin yetki sınırını ihlal edebilir (K-07: yeni ajan/yetki açma KDR + D onayı gerektirir, GEL-O bunu tek başına yapamaz) |
+| **Risk profili** | Veri bütünlüğü ve entegrasyon kesintisi riski | Kullanıcı deneyimi ve erişilebilirlik riski, düşük fiziksel risk | En yüksek — donanım hatası geri alınamaz olabilir, saha erişimi fiziksel güvenlik gerektirir | Ajan otonomisi riski — yanlış yapılandırılmış otomasyon başka rollerin yetki sınırını ihlal edebilir (K-07: yeni ajan/yetki açma KDR + Kurucu onayı gerektirir, GEL-O bunu tek başına yapamaz) |
 | **Örnek çıktı türü** | Çalışan API/entegrasyon modülü, veri akışı kaydı | Kullanılabilir arayüz/pano ekranı | Yüklenmiş ve test edilmiş firmware, saha kurulum raporu | Devreye alınmış ajan/otomasyon akışı, skill/prompt paketi |
 
 **Ortak sınır (dördü için de geçerli):** Hiçbir dal kendi kapasite planlamasını yapmaz —

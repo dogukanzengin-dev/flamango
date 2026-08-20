@@ -3,7 +3,7 @@
 
 Aşama 12 (00-SABAH-OZETI.md) el yaziyla yazilan bir belge; bu script onun
 sayisal girdisini otomatikleştirir — omurga/defter.db'den o gunun hareketini
-ve bekleyen onaylari cikarip Telegram'a yapistirilabilir kisa bir metin uretir.
+ve bekleyen onaylari cikarip onay kanalina yapistirilabilir kisa bir metin uretir.
 Salt-okunur; hicbir kayit degistirmez.
 """
 import sqlite3

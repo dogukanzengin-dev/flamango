@@ -13,7 +13,7 @@ Bulgu (script yazılmadan önce schema.sql okunarak doğrulandı):
 - Firsat tablosunun Proje/Teslim'e (adım 14'ün bittiği iş) geri referansı YOK —
   PZ'nin rol kartındaki "adım 14'te biten işten yeni fırsat kaydı üretir" akışı
   şemada iz bırakmıyor (hangi Proje'den geldiği kaydedilmiyor). Bu ayrı bir tasarım
-  eksikliği, yeni alan AÇILMADI (kural 1, D kararı gerekir) — GOREV.md'ye not düşüldü.
+  eksikliği, yeni alan AÇILMADI (kural 1, Kurucu kararı gerekir) — süreç kuralı gereği'ye not düşüldü.
 - "Kampanya kaydı" ve "vaka çalışması taslağı" için ayrı tablo YOK — PZ/AJAN.md'nin
   "kavramsal" notu bu ikisi için hâlâ doğru, aşağıda test edilmiyor.
 

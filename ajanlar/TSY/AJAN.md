@@ -1,6 +1,5 @@
 # Ajan: TSY — Teslim Yöneticisi
 
-Bu dosya o kartın **teknik karşılığıdır** — çelişki çıkarsa rol kartı esas alınır, burası güncellenir.
 
 ## Görev tanımı
 TSY, sözleşme imzalandıktan sonra ÇM'nin `Kapsam` belgesini (adım 4) gerçek, atanabilir
@@ -40,7 +39,7 @@ TST kendi test sonucunda bağımsızdır — TSY'nin iş atama yetkisi TST'nin k
 değiştirmez. Performans ölçümü KDR'nin işidir.
 
 ## İnsan (D) onayı gereken adımlar
-K4 (üretime çıkış / müşteriye teslim — TSY + DVO hazırlar, D onaylar). Adım 7'de iş
+K4 (üretime çıkış / müşteriye teslim — TSY + DVO hazırlar, Kurucu onaylar). Adım 7'de iş
 kırılımı ve adım 10'da müşteri kabulünün toplanması insan onayı gerektirmez, serbest
 akar; yalnız üretime çıkış anı K-kapısıdır.
 

@@ -20,15 +20,15 @@ erisimi_var:
     kaynak: KLT kalite kapisi kayitlari
 
 erisimi_yok:
-  - "Onay kapılarından herhangi biri — K1-K8 (yalnız D karar verir)"
-  - "Rol açma/kapama, yetki genişletme önerisi (KDR'nin işi, K7 D onaylı)"
+  - "Onay kapılarından herhangi biri — K1-K8 (yalnız Kurucu karar verir)"
+  - "Rol açma/kapama, yetki genişletme önerisi (KDR'nin işi, K7 Kurucu onaylı)"
   - "Fiyat belirleme, sözleşme imzalama, fatura kararı"
   - "Direktörlerin rutin işine müdahale — çakışma/eskalasyon yokken"
   - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
   - Mail gönderme, sosyal medya
 
 kisitlar:
-  - 2 tur sınırı dolan eskalasyonu sessizce bekletmez, zorunlu olarak D'ye taşır.
+  - 2 tur sınırı dolan eskalasyonu sessizce bekletmez, zorunlu olarak Kurucu'ya taşır.
   - Çakışma/eskalasyon yokken direktörlerin işine karışmaz.
   - Günlük özet kaydını düzenli üretir, atlamaz.
   - KLT'nin geri çevirme örneklemesi yalnız izleme amaçlıdır — KLT'nin ölçütüne müdahale

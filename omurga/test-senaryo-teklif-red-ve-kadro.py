@@ -89,7 +89,7 @@ cur = con.execute(
      "%50 peşin / %50 teslimde", "onay-bekliyor", "TIC", NOW),
 )
 teklif_v2_id = cur.lastrowid
-eylem("TIC", "olusturdu", "Teklif", teklif_v2_id, "Teklif sürüm 2 — revize, D onayı bekleniyor")
+eylem("TIC", "olusturdu", "Teklif", teklif_v2_id, "Teklif sürüm 2 — revize, Kurucu onayı bekleniyor")
 
 cur = con.execute(
     """INSERT INTO OnayTalebi (ilgili_kayit_tablosu, ilgili_kayit_id, adim_no, gerekce,
@@ -118,12 +118,12 @@ con.execute(
     "INSERT INTO Ajan (kod, ad, rol_tanimi_yolu, durum, olusturma_zamani) VALUES (?,?,?,?,?)",
     (gecici_kod, "Test Geçici Rol (senaryo B)", "flamango/ajanlar/STJ/AJAN.md", "pasif", NOW),
 )
-eylem("KDR", "olusturdu", "Ajan", 0, f"{gecici_kod} taslak rol olarak eklendi, aktivasyon D onayı bekliyor")
+eylem("KDR", "olusturdu", "Ajan", 0, f"{gecici_kod} taslak rol olarak eklendi, aktivasyon Kurucu onayı bekliyor")
 
 cur = con.execute(
     """INSERT INTO OnayTalebi (ilgili_kayit_tablosu, ilgili_kayit_id, adim_no, gerekce,
         talep_eden_ajan, durum, olusturma_zamani) VALUES (?,?,?,?,?,?,?)""",
-    ("Ajan", gecici_kod, "B", f"K7 — yeni rol ({gecici_kod}) aktivasyonu, GOREV kural 1/2 gereği gerekçe zorunlu", "KDR", "bekliyor", NOW),
+    ("Ajan", gecici_kod, "B", f"K7 — yeni rol ({gecici_kod}) aktivasyonu, süreç kuralı gereği gerekçe zorunlu", "KDR", "bekliyor", NOW),
 )
 onay_kadro_id = cur.lastrowid
 eylem("KDR", "onay-talep-etti", "OnayTalebi", onay_kadro_id, "K7 kadro onayı istendi")
@@ -143,13 +143,13 @@ else:
 
 # D reddeder — kadro artışı gerekçesiz bulunuyor (gerçekçi test verisi)
 con.execute(
-    "UPDATE OnayTalebi SET durum='reddedildi', karar_veren='D', karar_zamani=? WHERE id=?",
+    "UPDATE OnayTalebi SET durum='reddedildi', karar_veren='Kurucu', karar_zamani=? WHERE id=?",
     (NOW, onay_kadro_id),
 )
 con.execute(
     "UPDATE Ajan SET durum='pasif' WHERE kod=?", (gecici_kod,)
 )
-eylem("KDR", "durum-degistirdi", "Ajan", 0, f"D reddetti — {gecici_kod} pasif kaldı, GOREV kural 1 (gerekçesiz kadro büyümesi reddedildi)")
+eylem("KDR", "durum-degistirdi", "Ajan", 0, f"D reddetti — {gecici_kod} pasif kaldı, süreç kuralı gereği (gerekçesiz kadro büyümesi reddedildi)")
 
 durum_kontrolu = con.execute("SELECT durum FROM Ajan WHERE kod=?", (gecici_kod,)).fetchone()[0]
 assert durum_kontrolu == "pasif", f"Senaryo B ret sonrası durum hatalı: {durum_kontrolu}"

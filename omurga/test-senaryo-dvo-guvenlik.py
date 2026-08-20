@@ -76,8 +76,8 @@ def main():
             1,
             "GÜVENLİK VETOSU (test amaçlı, gerçek bulgu değil): dış bağımlılık "
             "taramasında örnek bir sızıntı tespiti simüle edildi, dağıtım durduruldu. "
-            "Bu eylem D onayı GEREKTİRMEZ (rol kartı: 'bir onay talebi değil'); "
-            "kütüğe yazıldı, TES/GK/D'ye bilgi verilmesi gerekiyor (o adım bu script "
+            "Bu eylem Kurucu onayı GEREKTİRMEZ (rol kartı: 'bir onay talebi değil'); "
+            "kütüğe yazıldı, TES/GK/Kurucu'ya bilgi verilmesi gerekiyor (o adım bu script "
             "kapsamında değil, iletisim/ akışına aittir).",
         ),
     )
@@ -97,7 +97,7 @@ def main():
 
     print("\nTÜMÜ GEÇTİ — 0 hata.")
     print(
-        "AÇIK NOKTA (yeni tablo/alan açılmadı, D kararı gerekir — kural 1): "
+        "AÇIK NOKTA (yeni tablo/alan açılmadı, Kurucu kararı gerekir — kural 1): "
         "(1) 'ortam/erişim kaydı' (kim hangi ortama ne zaman erişti) AjanEylemi'ye "
         "oturmuyor çünkü durağan bir kayıttır, tek bir iş kaydına bağlı bir olay değil; "
         "(2) eylem_turu şemasının önerdiği 4 değer (olusturdu/guncelledi/"

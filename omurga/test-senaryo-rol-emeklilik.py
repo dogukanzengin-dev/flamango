@@ -7,7 +7,7 @@ denenmişti, "rol kapatma" yönü hiç çalıştırılmamıştı.
 
 Akış: KLT üst üste 'dondu' kararları verir (rol tekrar eden hata gösteriyor) -> KDR bu
 veriyi görüp emeklilik önerisini OnayTalebi olarak açar (KDR tek başına rolü söndüremez,
-yalnız önerir — belgedeki yetki sınırına uyulduğu bu satırla test edilir) -> D onaylar ->
+yalnız önerir — belgedeki yetki sınırına uyulduğu bu satırla test edilir) -> Kurucu onaylar ->
 Ajan.durum 'aktif' -> 'pasif' -> AjanEylemi'ne 'durum-degistirdi' kaydı düşer.
 
 uctan-uca-test.py'nin bıraktığı GERÇEK defter.db üzerine çalışır, silmez/yeniden kurmaz.
@@ -76,14 +76,14 @@ cur = con.execute(
 onay_id = cur.lastrowid
 eylem("KDR", "onay-talep-etti", "Ajan", HEDEF_ROL, f"OnayTalebi #{onay_id} — {HEDEF_ROL} emeklilik önerisi (KUR üzerinden K7 ters yönü)")
 
-# KUR'un öneriyi D'ye ilettiğini kayıt altına al (belge: öneri KUR'a, oradan K7 kapısına girer)
-eylem("KUR", "guncelledi", "OnayTalebi", onay_id, f"{HEDEF_ROL} emeklilik önerisini D'ye iletti")
+# KUR'un öneriyi Kurucu'ya ilettiğini kayıt altına al (belge: öneri KUR'a, oradan K7 kapısına girer)
+eylem("KUR", "guncelledi", "OnayTalebi", onay_id, f"{HEDEF_ROL} emeklilik önerisini Kurucu'ya iletti")
 
 # ---------------------------------------------------------------------------
-# 3) D onaylar -> OnayTalebi.durum='onaylandi', karar_veren='D'
+# 3) Kurucu onaylar -> OnayTalebi.durum='onaylandi', karar_veren='Kurucu'
 # ---------------------------------------------------------------------------
 con.execute(
-    "UPDATE OnayTalebi SET durum='onaylandi', karar_veren='D', karar_zamani=? WHERE id=?",
+    "UPDATE OnayTalebi SET durum='onaylandi', karar_veren='Kurucu', karar_zamani=? WHERE id=?",
     (NOW, onay_id),
 )
 
@@ -98,13 +98,13 @@ else:
     if before[0] != "aktif":
         print(f"UYARI: {HEDEF_ROL} zaten '{before[0]}' durumunda (beklenen: aktif) — önceki turdan artık olabilir")
     con.execute("UPDATE Ajan SET durum='pasif' WHERE kod=?", (HEDEF_ROL,))
-    # NOT: AjanEylemi.ajan_kod, Ajan(kod) FK'sine bağlı — 'D' bir Ajan kaydı değil, bu
-    # yüzden D'nin kararı doğrudan "D" kod'uyla loglanamıyor (test-senaryo-teklif-red-
-    # ve-kadro.py Senaryo B'de de aynı sebeple D'nin reddi KDR üzerinden loglanmıştı,
-    # bu script aynı deseni izliyor). D'nin kararı zaten OnayTalebi.karar_veren='D'
+    # NOT: AjanEylemi.ajan_kod, Ajan(kod) FK'sine bağlı — 'Kurucu' bir Ajan kaydı değil, bu
+    # yüzden Kurucu'nun kararı doğrudan "D" kod'uyla loglanamıyor (test-senaryo-teklif-red-
+    # ve-kadro.py Senaryo B'de de aynı sebeple Kurucu'nun reddi KDR üzerinden loglanmıştı,
+    # bu script aynı deseni izliyor). Kurucu'nun kararı zaten OnayTalebi.karar_veren='Kurucu'
     # alanında ayrıca ve doğru şekilde kayıtlı — bilgi kaybı yok, yalnız AjanEylemi
     # bir "kim yürüttü" günlüğü, "kim karar verdi" günlüğü değil.
-    eylem("KDR", "durum-degistirdi", "Ajan", HEDEF_ROL, f"D onayladı — {HEDEF_ROL} rolü emekli edildi (OnayTalebi #{onay_id}), gerekçe: 2 ardışık KLT 'dondu' kararı")
+    eylem("KDR", "durum-degistirdi", "Ajan", HEDEF_ROL, f"Kurucu onayladı — {HEDEF_ROL} rolü emekli edildi (OnayTalebi #{onay_id}), gerekçe: 2 ardışık KLT 'dondu' kararı")
 
 con.commit()
 
@@ -131,11 +131,11 @@ if klt_sayisi != 2:
 eylem_sayisi = con.execute(
     "SELECT COUNT(*) FROM AjanEylemi WHERE eylem_zamani=? AND ilgili_kayit_tablosu='Ajan'", (NOW,)
 ).fetchone()[0]
-print(f"OK: {eylem_sayisi} AjanEylemi kaydı (KLT sinyal + KDR öneri + KUR iletim + D karar)")
+print(f"OK: {eylem_sayisi} AjanEylemi kaydı (KLT sinyal + KDR öneri + KUR iletim + Kurucu karar)")
 
 # Kritik kural: KDR kendi başına Ajan.durum yazamaz — bu test onu ZORLAMADI, yalnız
 # önerinin OnayTalebi üzerinden geçtiğini ve son yazan taraf olarak eylem tablosunda
-# 'D' göründüğünü doğruluyor (yetki sınırı şema seviyesinde CHECK ile zorlanmıyor,
+# 'Kurucu' göründüğünü doğruluyor (yetki sınırı şema seviyesinde CHECK ile zorlanmıyor,
 # yalnız süreç disipliniyle korunuyor — bu şemanın bilinen bir zayıflığı, bulgu olarak
 # not edildi, aşağıya bakınız).
 print(f"\nToplam hata: {hata_sayisi}")

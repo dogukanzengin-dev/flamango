@@ -2,7 +2,7 @@
 """FLAMANGO onay kuyrugu okuyucu.
 
 omurga/defter.db icindeki OnayTalebi tablosunu salt-okunur acar, durum='bekliyor'
-olan kayitlari ilgili is kaydiyla birlikte Telegram'a yapistirilabilir Turkce metne
+olan kayitlari ilgili is kaydiyla birlikte onay kanalina yapistirilabilir Turkce metne
 cevirir. Yazma islemi yapmaz — bkz. onay_uygula.py.
 """
 import sqlite3
@@ -50,7 +50,7 @@ def bekleyenler(conn):
     return sonuc
 
 
-def telegram_metni(kayitlar):
+def onay_metni(kayitlar):
     if not kayitlar:
         return "FLAMANGO onay kuyrugu bos. Bekleyen onay yok."
     satirlar = [f"FLAMANGO — {len(kayitlar)} bekleyen onay:"]
@@ -68,7 +68,7 @@ if __name__ == "__main__":
     conn = baglan()
     try:
         kayitlar = bekleyenler(conn)
-        print(telegram_metni(kayitlar))
+        print(onay_metni(kayitlar))
         sys.exit(0 if not kayitlar else 1)
     finally:
         conn.close()

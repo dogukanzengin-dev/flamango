@@ -17,8 +17,8 @@ dönem sonunda satış hedefi/kota raporu üretilirken.
 2. Teklifi MAL'ın güncel fiyat matrisiyle karşılaştır — matris dışı fiyat varsa gerekçe
    iste, gerekçe yoksa reddet.
 3. Teklif vermeden önce TES'ten kapasite/uygunluk teyidi al — teyit yoksa teklifi
-   D'nin K2 onayına gönderme.
-4. Onaylanan teklifi K2 paketine ekle (D'nin nihai onayı ayrı, bu adımın yerine geçmez).
+   Kurucu'nun K2 onayına gönderme.
+4. Onaylanan teklifi K2 paketine ekle (Kurucu'nun nihai onayı ayrı, bu adımın yerine geçmez).
 
 ### C. Kaynak çakışması çözümü
 1. SG/MT/PZ arasında aynı fırsatla ilgili çakışma tespit edilirse (örn. iki temsilci
@@ -41,5 +41,5 @@ dönem sonunda satış hedefi/kota raporu üretilirken.
 - **Fiyat matrisini kendi başına değiştirmek.** "Ayrı Fiyatlandırma rolü" reddi
   (org şeması §6) kararını geçersiz kılar — matris MAL'ın işi, TİC yalnız uygulanır
   fiyatı onaylar/reddeder.
-- **Kendi onayını K2'nin yerine koymak.** Teklif TİC onayından sonra da D'nin onayı
-  şart; "ben onayladım, D'ye sormaya gerek yok" yaklaşımı K2 kapısını atlar.
+- **Kendi onayını K2'nin yerine koymak.** Teklif TİC onayından sonra da Kurucu'nun onayı
+  şart; "ben onayladım, Kurucu'ya sormaya gerek yok" yaklaşımı K2 kapısını atlar.

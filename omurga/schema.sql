@@ -1,6 +1,5 @@
 -- FLAMANGO ortak defter — asgari veri modeli
 -- Karar: ağır kurulum riski nedeniyle önce hafif SQLite ile uçtan uca akış denendi
--- (GOREV.md Aşama 5). ERPNext/frappe/mcp adayı Aşama 1'de seçildi, ileride bu şemanın
 -- yerini alabilir ya da bu şema ona veri aktarır — henüz bağlanmadı.
 --
 -- Ortak desen: her tablo kendi türünü taşır (ayrı "tur" alanı yok, tablo adı türdür),
@@ -228,7 +227,7 @@ CREATE TABLE IF NOT EXISTS OnayTalebi (
                                               -- bunu da TEXT olarak kabul eder — bkz. yukarıdaki not
     gerekce TEXT NOT NULL,
     talep_eden_ajan TEXT NOT NULL REFERENCES Ajan(kod),
-    karar_veren TEXT,                        -- her zaman D — ajan kodu değil, sabit 'D'
+    karar_veren TEXT,                        -- her zaman D — ajan kodu değil, sabit 'Kurucu'
     karar_zamani TEXT,
     durum TEXT NOT NULL DEFAULT 'bekliyor' CHECK (durum IN ('bekliyor','onaylandi','reddedildi')),
     olusturma_zamani TEXT NOT NULL

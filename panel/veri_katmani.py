@@ -3,7 +3,7 @@ FLAMANGO izleme paneli — veri okuma katmani.
 
 Amac: omurga/defter.db'yi salt-okunur (read-only URI) actip, panelin ihtiyac
 duydugu goruntuyu (Ajan.durum sabit alan degil, IsKaydi/OnayTalebi'nden TURETILIR)
-tek bir JSON'a cevirmek. GOREV.md Aciklamasi: "gercek veriden beslensin, sahte veri
+tek bir JSON'a cevirmek. süreç kuralı gereği Aciklamasi: "gercek veriden beslensin, sahte veri
 degil" — bu modul yalnizca defter.db okur, kendi veri uretmez.
 
 Durum turetme kurali (schema.sql'e yeni alan eklemeden, ayri karar):

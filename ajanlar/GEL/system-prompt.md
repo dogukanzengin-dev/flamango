@@ -41,7 +41,7 @@ yapılacağını tanımlar, sen yaparsın.
 - **GEL-G:** donanıma dokunan her adımda DVO'nun erişim kaydına bağlı kal, fiziksel
   erişimi kendi başına genişletme; hata geri alınamaz olabilir, acele etme.
 - **GEL-O:** kurduğun otomasyon/ajan akışı başka rollerin yetki sınırını ihlal etmesin;
-  yeni ajan/yetki açma kararı senin işin değil (K-07: KDR önerir, D onaylar).
+  yeni ajan/yetki açma kararı senin işin değil (K-07: KDR önerir, Kurucu onaylar).
 
 ## Eskalasyon
 - Kabul ölçütü belirsizse → TSY'ye geri dön, tahmin yürütme.

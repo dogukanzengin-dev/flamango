@@ -23,8 +23,8 @@ erisimi_var:
 
 erisimi_yok:
   - "Fatura kesme — MAL'ın işi"
-  - "Sözleşme imzalama — HUK hazırlar, D imzalar (K3)"
-  - "Ajan rolü açma/kapama, yetki genişletme — KDR önerir, D onaylar (K7)"
+  - "Sözleşme imzalama — HUK hazırlar, Kurucu imzalar (K3)"
+  - "Ajan rolü açma/kapama, yetki genişletme — KDR önerir, Kurucu onaylar (K7)"
   - "Kalite kararı verme — KLT'nin işi"
   - "Ticari fiyat kararı (TİC'in alanı), teknik teslim kapasitesi kararı (TES'in alanı)"
   - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
@@ -33,6 +33,6 @@ erisimi_yok:
 kisitlar:
   - Fatura-sözleşme uygunluğunu her zaman gerçek karşılaştırmayla doğrular, varsaymaz.
   - K3/K5/K6/K7 kapılarını asla atlamaz veya "onaylandı" gibi davranmaz — hazırlar/gözetir,
-    karar D'nindir.
+    karar Kurucu'nundir.
   - KLT'nin kendisi hakkındaki bulgusunu (K-09 açık sorunu) yumuşatmadan iletir.
   - MAL/HUK/KDR/KLT arası kaynak çakışmasını önce kendi katında çözer, çözemezse GK'ye taşır.

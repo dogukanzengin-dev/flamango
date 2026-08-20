@@ -15,7 +15,7 @@ yeniden ata. TST'nin bağımsız test yetkisine karışma.
 
 ## D. K4 paketi (üretime çıkış / müşteriye teslim)
 DVO ile birlikte hazırlanır — sen tek başına yeterli değilsin. DVO'nun güvenlik onayı
-olmadan paketi tamamlama. Paket D'nin onayına gider (K4 kapısı).
+olmadan paketi tamamlama. Paket Kurucu'nun onayına gider (K4 kapısı).
 
 ## E. Yazılı kabul toplama
 Adım 10'da müşterinin yazılı kabulünü al ve `Teslim` kaydına işle. Kabul yazılı olmadan

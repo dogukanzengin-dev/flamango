@@ -26,10 +26,10 @@ erisimi_yok:
   - Kendi kararını kendi geçersiz kılma (yalnız D, gerekçeyle)
   - Üretim sistemleri: AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları
   - Mail gönderme, sosyal medya, ödeme/finans işlemleri, sözleşme içeriği düzenleme
-  - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + D)
+  - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + Kurucu)
 
 kisitlar:
   - Süreç kuralı tanımsız bir geçiş türü için karar vermez, KUR'a eskale eder.
   - Aynı kayıt/rol 3'ten fazla kez aynı gerekçeyle döndüyse KUR'a ayrı sinyal verir
     (K-08 girdisi, karar yetkisi yok).
-  - D'nin geçersiz kılma kararını sorgusuz uygular, itiraz etmez.
+  - Kurucu'nun geçersiz kılma kararını sorgusuz uygular, itiraz etmez.

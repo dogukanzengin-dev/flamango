@@ -33,9 +33,9 @@ erisimi_yok:
   - "Kabul ölçütünü tek başına değiştirme — ÇM kapsam belgesine bağlı, değişiklik TİC
     ve müşteri onayı gerektirir"
   - "Test sonucunu geçersiz kılma — TST bağımsızdır"
-  - "Üretime çıkışı D onayı olmadan yapma — K4 her zaman gerekli"
+  - "Üretime çıkışı Kurucu onayı olmadan yapma — K4 her zaman gerekli"
   - "Fiyat ve sözleşme koşulları — TİC/HUK'un alanı"
-  - "Ajan rolü açma/kapama — KDR önerir, D onaylar (K7)"
+  - "Ajan rolü açma/kapama — KDR önerir, Kurucu onaylar (K7)"
   - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
   - Mail gönderme, sosyal medya
 

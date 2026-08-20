@@ -21,7 +21,7 @@ erisimi_var:
   fiyat_matrisi:
     statu: planlandi
     erisim: oku + uygula (teklife işleme), nihai onay değil
-    kaynak: TİC+MT+D onayından geçmiş güncel matris
+    kaynak: TİC+MT+Kurucu onayından geçmiş güncel matris
   muhasebe_kaydi:
     statu: planlandi
     not: "schema.sql'de ayrı tablo yok — Fatura/Tahsilat tablolarının detay dökümü
@@ -29,19 +29,19 @@ erisimi_var:
       olduğu iddia ediliyordu)."
 
 erisimi_yok:
-  - Fatura kesme/gönderme (yalnız D onayından sonra tetiklenir — K5)
+  - Fatura kesme/gönderme (yalnız Kurucu onayından sonra tetiklenir — K5)
   - Sözleşme kapsamı dışı kalem faturalama (uyuşmazlıkta HUK+KUR'a bildirir)
-  - Hukuki takip başlatma kararı (yalnız D)
-  - Nihai fiyat kararı (MT+TİC hazırlar, D onaylar — MAL yalnız matrisi uygular)
+  - Hukuki takip başlatma kararı (yalnız Kurucu)
+  - Nihai fiyat kararı (MT+TİC hazırlar, Kurucu onaylar — MAL yalnız matrisi uygular)
   - Sözleşme içeriği düzenleme (yalnız HUK)
-  - Tahsilat hatırlatmasını D onayı olmadan müşteriye gönderme (K6)
+  - Tahsilat hatırlatmasını Kurucu onayı olmadan müşteriye gönderme (K6)
   - "Üretim sistemleri: AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları, gerçek ödeme/banka sistemleri"
   - Mail gönderme, sosyal medya
-  - Ajan kadrosu yönetimi (yalnız GK/KDR + D)
+  - Ajan kadrosu yönetimi (yalnız GK/KDR + Kurucu)
 
 kisitlar:
   - Sözleşme-fatura uyumsuzluğunda faturayı hazırlamaz, HUK+KUR'a bildirip bekletir.
   - Fiyat matrisini kendi başına güncellemez; güncelleme ihtiyacını TİC+KUR'a bildirir.
-  - Gecikme eşiği (KUR politikası) aşıldığında KUR+D'ye sinyal verir, hukuki takip
+  - Gecikme eşiği (KUR politikası) aşıldığında KUR+Kurucu'ya sinyal verir, hukuki takip
     kararı vermez.
-  - D'nin onayı olmadan hiçbir para hareketi içeren adımı tamamlamış saymaz.
+  - Kurucu'nun onayı olmadan hiçbir para hareketi içeren adımı tamamlamış saymaz.

@@ -28,7 +28,7 @@ erisimi_var:
       karşılaştırmasında bulundu (aktif değildi, olduğu iddia ediliyordu)."
 
 erisimi_yok:
-  - "Yeni rol açma, yetki genişletme (yalnız D onaylar — K7)"
+  - "Yeni rol açma, yetki genişletme (yalnız Kurucu onaylar — K7)"
   - "Ajan rolünü kapatma veya emekliye ayırma kararı (yalnız D — K7)"
   - "Performans ölçütünü kendi belirleme (ölçüt sahibi KLT ve org şeması)"
   - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
@@ -40,4 +40,4 @@ kisitlar:
   - GEL dal askıya alma önerisini yalnız ilk üç ayın sonunda verir.
   - Yetkisiz işlem girişimini tespit edince engeller ve kaydeder, görmezden gelmez.
   - Kendi ölçtüğü performans verisiyle rol açma/kapatma kararını kendi vermez, öneri olarak
-    KUR ve D'ye taşır.
+    KUR ve Kurucu'ya taşır.

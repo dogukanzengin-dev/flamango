@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """FLAMANGO onay kuyrugu yazicisi.
 
-D'nin Telegram'da verdigi "ONAYLA <id>" / "REDDET <id> <gerekce>" yanitini
-omurga/defter.db'ye isler. Karar veren HER ZAMAN 'D' sabitidir (schema.sql,
+Kurucu'nun onay kanalinda verdigi "ONAYLA <id>" / "REDDET <id> <gerekce>" yanitini
+omurga/defter.db'ye isler. Karar veren HER ZAMAN 'Kurucu' sabitidir (schema.sql,
 OnayTalebi.karar_veren yorumu) — bu script D disinda kimseye karar yetkisi
-vermez, sadece D'nin Telegram'da yazdigi metni deftere gecirir.
+vermez, sadece Kurucu'nun onay kanalinda yazdigi metni deftere gecirir.
 
 Kullanim:
   python3 onay_uygula.py onayla <onay_id>
@@ -49,16 +49,16 @@ def uygula(karar, onay_id, gerekce=None):
         conn.execute(
             """
             UPDATE OnayTalebi
-            SET durum = ?, karar_veren = 'D', karar_zamani = ?
+            SET durum = ?, karar_veren = 'Kurucu', karar_zamani = ?
             WHERE id = ?
             """,
             (yeni_durum, zaman, onay_id),
         )
-        # NOT: AjanEylemi.ajan_kod, Ajan(kod) FK'sine bagli ve 'D' orada bir satir
+        # NOT: AjanEylemi.ajan_kod, Ajan(kod) FK'sine bagli ve 'Kurucu' orada bir satir
         # degil (Ajan tablosu yalnizca yapay zeka ajanlarini tutar, D bir ajan degil).
-        # Bu yuzden D'nin karari icin ayrica AjanEylemi satiri ACILMAZ — OnayTalebi
-        # zaten karar_veren='D' + karar_zamani + durum ile tam denetim izini tasiyor,
-        # ikinci bir kayit cift kaynak yaratirdi. Ilk yazimda AjanEylemi'ne 'D' ile
+        # Bu yuzden Kurucu'nun karari icin ayrica AjanEylemi satiri ACILMAZ — OnayTalebi
+        # zaten karar_veren='Kurucu' + karar_zamani + durum ile tam denetim izini tasiyor,
+        # ikinci bir kayit cift kaynak yaratirdi. Ilk yazimda AjanEylemi'ne 'Kurucu' ile
         # satir eklenmeye calisilmis, test sirasinda FK ihlaliyle patladigi icin
         # kaldirildi (bkz. ILERLEME.md 04:30 turu).
         if gerekce:

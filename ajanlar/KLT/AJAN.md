@@ -1,6 +1,5 @@
 # Ajan: KLT — Kalite Kapısı
 
-Bu dosya o kartın **teknik karşılığıdır** — çelişki çıkarsa rol kartı esas alınır, burası güncellenir.
 
 ## Görev tanımı
 Ortak defterdeki her kaydın (Fırsat, Teklif, Sözleşme, İş, Test, Teslim, Fatura, Ajan) bir
@@ -30,9 +29,9 @@ bir rol yok; bu KLT.md'de açık zayıflık olarak işaretli (§8 madde 3), tela
 örnekleme denetimi ve K-08 emeklilik eşiği.
 
 ## İnsan (D) onayı gereken adımlar
-Rutin geçti/döndü kararı onaysız serbest akar. Yalnız **D'nin bir KLT kararını gerekçeyle
+Rutin geçti/döndü kararı onaysız serbest akar. Yalnız **Kurucu'nun bir KLT kararını gerekçeyle
 geçersiz kılması** insan müdahalesi gerektirir (org şeması §3) — bu KLT'nin onay aldığı
-değil, D'nin KLT'yi geçersiz kılabildiği tek yön; bu geçersiz kılma da kütüğe yazılır.
+değil, Kurucu'nun KLT'yi geçersiz kılabildiği tek yön; bu geçersiz kılma da kütüğe yazılır.
 
 ## Başarı ölçütü
 1. Kalite kapısından geçmiş ama sonradan sorun çıkan kayıt sayısı — düşük olmalı, kapının

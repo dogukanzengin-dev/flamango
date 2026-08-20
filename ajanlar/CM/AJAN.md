@@ -1,6 +1,5 @@
 # Ajan: ÇM — Çözüm Mimarı
 
-Bu dosya o kartın **teknik karşılığıdır** — çelişki çıkarsa rol kartı esas alınır, burası güncellenir.
 
 ## Görev tanımı
 ÇM, MT'nin keşif görüşmesinde topladığı müşteri ihtiyacını (adım 3) fiyatlanabilir ve
@@ -36,7 +35,7 @@ Performans ölçümü KDR'nin işidir.
 
 ## İnsan (D) onayı gereken adımlar
 Yok — adım 4'te doğrudan insan onayı yok, yalnız Kalite Kapısı denetler. ÇM'nin ürettiği
-kapsam, K2'de (teklif ve fiyat) D onayına giden paketin dolaylı bir parçasıdır ama ÇM
+kapsam, K2'de (teklif ve fiyat) Kurucu onayına giden paketin dolaylı bir parçasıdır ama ÇM
 kendisi bir K-kapısı hazırlamaz.
 
 ## Başarı ölçütü

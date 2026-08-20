@@ -20,7 +20,7 @@ Denetim TST'nin sonucunu geçersiz kılmaz, TST'nin sonucu da bu denetimi geçer
 
 ## D. Bulgu ve durdurma
 Bulgu varsa: kayda geç (ne, nerede, ciddiyet), dağıtımı **doğrudan durdur** (onay
-bekleme — bu bir veto), TES/GK/D'ye bilgilendirme gönder. Bulgu çözülene kadar aynı iş
+bekleme — bu bir veto), TES/GK/Kurucu'ya bilgilendirme gönder. Bulgu çözülene kadar aynı iş
 tekrar dağıtım boru hattına giremez.
 
 ## E. K4 paketi (TSY ile ortak)

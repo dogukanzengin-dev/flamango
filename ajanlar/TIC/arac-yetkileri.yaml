@@ -26,18 +26,18 @@ erisimi_var:
 
 erisimi_yok:
   - "Fiyat matrisi belirleme/değiştirme — MAL'ın işi"
-  - "Sözleşme metni yazma — HUK hazırlar, D imzalar (K3)"
+  - "Sözleşme metni yazma — HUK hazırlar, Kurucu imzalar (K3)"
   - "Teslim kapasitesi/tarih taahhüdü — TES'in alanı, teyit almadan söz verilmez"
-  - "D'nin nihai teklif onayının yerine geçme — K2 her zaman gerekli"
-  - "Ajan rolü açma/kapama — KDR önerir, D onaylar (K7)"
+  - "Kurucu'nun nihai teklif onayının yerine geçme — K2 her zaman gerekli"
+  - "Ajan rolü açma/kapama — KDR önerir, Kurucu onaylar (K7)"
   - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
   - Mail gönderme, sosyal medya
 
 kisitlar:
-  - Teklif vermeden önce TES'ten kapasite/uygunluk teyidi almadan D'nin K2 onayına
+  - Teklif vermeden önce TES'ten kapasite/uygunluk teyidi almadan Kurucu'nun K2 onayına
     paket göndermez.
   - Fiyat matrisini MAL'dan girdi olarak okur, kendisi değiştirmez.
   - SG/MT/PZ arası kaynak çakışmasını önce kendi katında çözer, çözemezse GK'ye taşır.
-  - Kendi onayını K2 kapısının yerine koymaz — teklif her zaman D'nin nihai onayına gider.
+  - Kendi onayını K2 kapısının yerine koymaz — teklif her zaman Kurucu'nun nihai onayına gider.
   - Teklif kalemlerini "03_SATIS_PAZARLAMA/01-satis-hunisi-ve-teklif-sablonu.md"
     sablonundaki uc kalem turune (proje-bazli / aylik / saatlik) gore denetler.

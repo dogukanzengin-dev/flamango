@@ -1,12 +1,12 @@
 # FLAMANGO omurga — ortak defter
 
-## Karar (Aşama 5, GOREV.md)
+## Karar (Aşama 5, süreç kuralları)
 
 Ağır kurulum riskli olduğu için **önce hafif bir yerel defter** kuruldu: SQLite,
 tek dosya (`defter.db`), şema `schema.sql`. Amaç 09:00'a kadar uçtan uca çalışan bir
 şey olsun. ERPNext + frappe/mcp (Aşama 1'de güçlü aday olarak işaretlendi,
 `flamango/00-analiz/01-aday-degerlendirme.md`) bu defterin yerini alabilir ya da
-buradan veri devralabilir — henüz bağlanmadı, karar D'ye bırakıldı
+buradan veri devralabilir — henüz bağlanmadı, karar Kurucu'ya bırakıldı
 (bkz. `99_D_TARAFINDAN_DOLDURULACAK/BEKLEYEN-KARARLAR.md`).
 
 ## Şema kaynağı
@@ -20,7 +20,7 @@ AjanEylemi, OnayTalebi.
 ama `flamango/ajanlar/KLT/AJAN.md` (Aşama 4) KLT'nin bu tabloya yazacağını zaten
 varsayıyordu. Şema o zaman eksik bırakılmıştı — `09_KALITE_DENETIM/01-tamamlanmis-tanimi-
 kalite-kapisi-denetim-performans.md` yazılırken eklendi (karar gecti/dondu, gerekçe,
-D'nin iptal yolu). Bkz. o belgenin §5-6.
+Kurucu'nun iptal yolu). Bkz. o belgenin §5-6.
 
 Ortak desen: her kayıt türü ayrı tablo (tablo adı = tür, ayrı "tur" sütunu yok),
 her tabloda `durum`, `olusturan_ajan`, `olusturma_zamani`, `son_degistiren`,
@@ -31,7 +31,7 @@ paneli) bu tablodan beslenecek.
 
 - Adım 4 "kapsam dışı boş bırakılamaz" → `Kapsam.kapsam_disi` NOT NULL.
 - Adım 5/6/10/11 insan onayı zorunlu adımlar → `OnayTalebi` tablosu, `durum`
-  'bekliyor' başlar, yalnız `karar_veren='D'` ile 'onaylandi' olabilir (uygulama
+  'bekliyor' başlar, yalnız `karar_veren='Kurucu'` ile 'onaylandi' olabilir (uygulama
   katmanında zorunlu kılınır — SQLite düzeyinde D dışı onay verilmesini engelleyen
   bir CHECK yok, bu bilinçli: onay veren her zaman "D" sabit değeri, ajan kodu değil).
 - Adım 7 "kabul ölçütü olmayan iş açılmaz" → `IsKaydi.kabul_olcutu` NOT NULL
@@ -48,7 +48,7 @@ paneli) bu tablodan beslenecek.
 ## Uçtan uca test
 
 `uctan-uca-test.py` sıfırdan `defter.db` kurar, gerçekçi bir zincir işler:
-Firsat → Gorusme → Kapsam → Teklif (+OnayTalebi, D onayı simülasyonu) → Sozlesme
+Firsat → Gorusme → Kapsam → Teklif (+OnayTalebi, Kurucu onayı simülasyonu) → Sozlesme
 → Proje → IsKaydi → Test. Sonunda:
 1. Zincirin JOIN ile tek satırda, kayıpsız okunabildiğini doğrular.
 2. `AjanEylemi` kayıt sayısını basar (panel besleme kanıtı).
@@ -93,5 +93,5 @@ sözdizimi olarak geçerli, ardından `grep` ile `Is_tablosu` ve "aktif" bloğu 
   zincirde kullanılan 6 rol eklendi. Sıradaki adım bunu `flamango/ajanlar/KADRO.md`
   dosyasından okuyup topluca eklemek olabilir.
 - Panel (Aşama 8) bu deftere henüz bağlanmadı.
-- D onayı akışı gerçek bir bildirim/onay mekanizmasına bağlanmadı — bu turda
+- Kurucu onayı akışı gerçek bir bildirim/onay mekanizmasına bağlanmadı — bu turda
   yalnız veri modeli ve tek yönlü test var.

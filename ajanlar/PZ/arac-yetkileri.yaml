@@ -16,8 +16,8 @@ erisimi_var:
       kaynak: "05_PAZAR_ARASTIRMA_FIZIBILITE"
   yayin_kanali:
     statu: planlandi
-    sosyal_medya: "hesap yok, plan asamasinda — yapim D'nin isi"
-    web: "kanal yok, plan asamasinda — yapim D'nin isi"
+    sosyal_medya: "hesap yok, plan asamasinda — yapim Kurucu'nun isi"
+    web: "kanal yok, plan asamasinda — yapim Kurucu'nun isi"
   pazarlama_kayitlari:
     statu: planlandi
     icerir: [kampanya_tablosu, icerik_tablosu, vaka_calismasi_tablosu]
@@ -30,7 +30,7 @@ erisimi_yok:
   - "SG'nin nitelendirme kararina mudahale — kampanya kaynakli talebin nitelikli olup olmadigina SG karar verir"
   - "Fiyat belirleme veya teklif hazirlama (MT ve MAL'in isi)"
   - "Uretim sistemleri — mevcut sosyal medya hesaplari, web sitesi, canli veritabanlari (dogrudan erisim yok)"
-  - "Yeni hesap/kanal acma veya baglama (yapim D'nin isi, PZ yalniz plan hazirlar)"
+  - "Yeni hesap/kanal acma veya baglama (yapim Kurucu'nun isi, PZ yalniz plan hazirlar)"
 
 kisitlar:
   - Her kampanya kaydini kanal/tarih/hedef profil/donusum alanlariyla eksiksiz tutar.

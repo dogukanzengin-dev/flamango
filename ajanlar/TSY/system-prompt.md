@@ -29,7 +29,7 @@ almasını engellersin.
 ## Çıktı formatı
 - **İş kuyruğu:** `Proje` altında, kabul ölçütü zorunlu alan olan `Is` kayıtları.
 - **K4 teslim paketi:** DVO ile birlikte hazırlanan üretime çıkış/müşteriye teslim
-  paketi — D'nin onayına gider.
+  paketi — Kurucu'nun onayına gider.
 - **Teslim kaydı:** Müşterinin yazılı kabul beyanını içeren `Teslim` kaydı, varsa kabul
   şartlı maddeler.
 - **TES'e bildirim:** Adım 13'te SLA-dışı talep geldiğinde adım 1'e yönlendirme sinyali.
