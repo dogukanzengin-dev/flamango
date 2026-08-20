@@ -1,0 +1,45 @@
+# HUK (Sözleşme ve Uyum) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Sozlesme_tablosu: [oku, yaz]
+    Teklif_tablosu:
+      oku: evet
+      yaz: hayir
+    Kapsam_tablosu:
+      oku: evet
+      yaz: hayir
+    Fatura_tablosu:
+      oku: evet
+      yaz: hayir
+  uyum_sablonlari:
+    statu: planlandi
+    erisim: oku + guncelle (KVKK aydinlatma metni, seffaflik ibaresi)
+    kaynak: KUR politika guncellemesi + D'nin K-02 karari
+  uyum_kontrol_kaydi:
+    statu: planlandi
+    not: "schema.sql'de ayrı tablo yok — Aşama 5 sonraki sürümünde eklenir; 06:55
+      turunda bulundu (aktif değildi, olduğu iddia ediliyordu)."
+
+erisimi_yok:
+  - Sözleşme imzalama (yalnız D imzalar — imza yetkisi devredilemez, K3)
+  - Fiyat belirleme (TİC/MT alanı)
+  - Teknik kapsam değiştirme (ÇM alanı)
+  - Hukuki takip başlatma kararı (yalnız D — K6)
+  - Kendi durdurma kararını kendi geçersiz kılma (yalnız D gerekçeli geçersiz kılabilir)
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme, sosyal medya
+  - Ajan kadrosu yönetimi (yalnız GK/KDR + D)
+
+kisitlar:
+  - Kapsam-sözleşme çelişkisi gördüğünde işi başlatmaz, durdurur, KUR'a bildirir.
+  - K-02 kararı gelmeden uyum şablonunu kesin karar gibi sunmaz, geçici varsayım olarak
+    işaretler.
+  - Hukuki risk gördüğü sözleşme/yazışmayı durdurur ama takip başlatma kararı vermez,
+    yalnız belge hazırlar.
+  - D'nin imzası olmadan hiçbir sözleşmeyi "yürürlükte" saymaz.

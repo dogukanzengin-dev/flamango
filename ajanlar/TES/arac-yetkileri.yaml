@@ -1,0 +1,48 @@
+# TES (Teslim Direktörü) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Kapsam_belgesi_CM:
+      oku: evet
+      yaz: hayir
+    Proje_kaydi:
+      oku: evet
+      yaz: sadece kapasite ve tarih alani
+    is_kuyrugu_TSY:
+      oku: evet
+      yaz: hayir
+    test_sonucu_TST:
+      oku: evet
+      yaz: hayir
+    dagitim_guvenlik_raporu_DVO:
+      oku: evet
+      yaz: hayir
+  uzman_girdisi:
+    statu: planlandi
+    kaynaklar: [ÇM Kapsam belgesi, TSY iş kuyruğu durumu, GEL dalları iş ilerlemesi ve
+      engel bildirimi, TST test sonucu ve hata kaydı, DVO dağıtım/güvenlik denetim
+      raporu, KLT geri çevirme gerekçesi]
+    erisim: oku
+
+erisimi_yok:
+  - "Kabul ölçütünü tek başına değiştirme — ÇM kapsam belgesine bağlı, değişiklik TİC
+    ve müşteri onayı gerektirir"
+  - "Test sonucunu geçersiz kılma — TST bağımsızdır"
+  - "Üretime çıkışı D onayı olmadan yapma — K4 her zaman gerekli"
+  - "Fiyat ve sözleşme koşulları — TİC/HUK'un alanı"
+  - "Ajan rolü açma/kapama — KDR önerir, D onaylar (K7)"
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme, sosyal medya
+
+kisitlar:
+  - Kapsam dışı iş kalemini TSY'ye açtırmaz, ÇM'nin kapsam belgesine geri gönderir.
+  - TST'nin kalite kapısından döndürdüğü işi TST'yi atlayarak teslime sokmaz.
+  - DVO'nun güvenlik gerekçeli durdurmasına itiraz etmez, gerekçeyi kaydeder (K-10
+    netleşene kadar geçerli varsayım).
+  - Adım 13'te SLA-dışı talebi bakım/destek gibi karşılamaz, adım 1'e (yeni fırsat)
+    yönlendirir.

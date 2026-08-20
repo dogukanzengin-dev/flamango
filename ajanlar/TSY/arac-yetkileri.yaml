@@ -1,0 +1,49 @@
+# TSY (Teslim Yöneticisi) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Kapsam_kaydi_CM:
+      oku: evet
+      yaz: hayir
+    teknik_tasarim_kaydi_CM:
+      oku: evet
+      yaz: hayir
+    kapasite_oncelik_TES:
+      oku: evet
+      yaz: hayir
+    Proje_kaydi:
+      oku: evet
+      yaz: evet
+    Is_kaydi:
+      oku: evet
+      yaz: evet
+    Teslim_kaydi:
+      oku: evet
+      yaz: evet
+  uzman_girdisi:
+    statu: planlandi
+    kaynaklar: [GEL dallarindan is ilerlemesi ve engel bildirimi, TST test sonucu ve hata
+      kaydi, DVO dagitim hazirlik durumu ve guvenlik denetim raporu, KLT geri cevrilen
+      cikti gerekcesi]
+    erisim: oku
+
+erisimi_yok:
+  - Kabul olcutunu kendi basina gevsetme, ÇM'nin kapsam belgesine baglidir
+  - TST'nin test sonucunu gecersiz kilma veya TST'yi atlayarak isi bitti ilan etme
+  - Uretime cikisi (K4) DVO'nun guvenlik onayi olmadan hazirlama
+  - Kabul yazili olmadan MAL'a fatura sinyali gonderme
+  - Fiyat, sozlesme kosullari veya kapsam degisikligine karisma
+  - Ajan rolu acma/kapama — KDR onerir, D onaylar (K7)
+  - Uretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari
+  - Mail gonderme, sosyal medya
+
+kisitlar:
+  - Kabul olcutu yazilmamis is kaydini kuyruga koymaz.
+  - GEL dallari arasi kapasite catismasini kendi basina cozmez, once TES'e tasir.
+  - K4 paketini DVO'nun guvenlik onayi olmadan tamamlamaz.
+  - Sozlu veya yazisma uzerinden alinan kabulu Teslim kaydina gecirmeden tamam saymaz.

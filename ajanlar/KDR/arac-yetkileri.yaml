@@ -1,0 +1,43 @@
+# KDR (Kadro ve Yetki) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Ajan_tablosu: [oku, yaz]
+    AjanEylemi_kutugu:
+      oku: evet
+      yaz: hayir
+    Fatura_tablosu:
+      oku: evet
+      yaz: hayir
+    IsKaydi_tablosu:
+      oku: evet
+      yaz: hayir
+  performans_esikleri:
+    statu: planlandi
+    erisim: oku (KLT ve org semasi tanimli esikler)
+    kaynak: KLT kalite kapisi kurallari + org semasi §7
+  yetki_matrisi:
+    statu: planlandi
+    not: "schema.sql'de ayrı tablo yok — Ajan_tablosu.yetki alanına taşınabilir ya da
+      Aşama 5 sonraki sürümünde eklenir; 06:55 turunda arac-yetkileri.yaml/schema.sql
+      karşılaştırmasında bulundu (aktif değildi, olduğu iddia ediliyordu)."
+
+erisimi_yok:
+  - "Yeni rol açma, yetki genişletme (yalnız D onaylar — K7)"
+  - "Ajan rolünü kapatma veya emekliye ayırma kararı (yalnız D — K7)"
+  - "Performans ölçütünü kendi belirleme (ölçüt sahibi KLT ve org şeması)"
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme, sosyal medya
+  - Fiyat belirleme, teknik kapsam değiştirme, sözleşme imzalama
+
+kisitlar:
+  - Büyüme/küçülme eşiği dolmadan öneri üretmez, dolduğunda geciktirmez.
+  - GEL dal askıya alma önerisini yalnız ilk üç ayın sonunda verir.
+  - Yetkisiz işlem girişimini tespit edince engeller ve kaydeder, görmezden gelmez.
+  - Kendi ölçtüğü performans verisiyle rol açma/kapatma kararını kendi vermez, öneri olarak
+    KUR ve D'ye taşır.

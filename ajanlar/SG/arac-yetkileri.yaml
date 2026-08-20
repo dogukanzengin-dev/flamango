@@ -1,0 +1,34 @@
+# SG (Satış Geliştirme) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Firsat_tablosu: [oku, yaz]
+    nitelendirme_kriterleri:
+      oku: evet
+      yaz: hayir
+      kaynak: TIC (donemsel kriter)
+  kampanya_kaynagi:
+    statu: planlandi
+    PZ_outbound_listesi:
+      oku: evet
+      yaz: hayir
+
+erisimi_yok:
+  - "Gorusme veya Teklif kaydi olusturma/yazma (MT'nin isi)"
+  - "Fiyat konusma veya fiyat bilgisi paylasma"
+  - "Randevu/toplanti teklif etme (K1 sinirini asar)"
+  - "Elenen fırsat kaydını silme — yalnız gerekçeyle arşivleme"
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme (kendi hesabından), sosyal medya paylaşımı
+
+kisitlar:
+  - Nitelendirme kriterini kendi icat etmez, TİC'ten alır.
+  - Sınır durumunda (nitelendirme mi satış teması mı belirsizse) şüphede kalırsa K1'e taşır.
+  - Elenen fırsatı gerekçesiz kapatmaz — "neden elendi" alanı zorunlu.
+  - Zorunlu Firsat alanları (kaynak, temas kişisi, iletişim, ham metin, tarih, kanal)
+    eksikse kaydı "eksik" işaretler, tahmini veriyle doldurmaz.

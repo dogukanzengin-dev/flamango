@@ -1,0 +1,60 @@
+# GEL (Geliştirici — 4 dal: GEL-E, GEL-A, GEL-G, GEL-O) araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+# Dört dal aynı matrisi kullanır; dal-özel araç zinciri (backend/frontend/firmware/ajan
+# araçları) ayrıca "dal_ozel_araclar" altında listelenir, erişim kuralını değiştirmez.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Is_kaydi:
+      oku: evet
+      yaz: evet
+    Kapsam_kaydi_CM:
+      oku: evet
+      yaz: hayir
+    teknik_tasarim_kaydi_CM:
+      oku: evet
+      yaz: hayir
+    kapasite_oncelik_TES:
+      oku: evet
+      yaz: hayir
+    test_sonucu_TST:
+      oku: evet
+      yaz: hayir
+    ortam_erisim_kaydi_DVO:
+      oku: evet
+      yaz: hayir
+  kod_deposu:
+    statu: planlandi
+    commit: evet
+    dal_yonetimi: evet
+  uzman_girdisi:
+    statu: planlandi
+    kaynaklar: [TSY is atamasi, CM teknik tasarim, TST hata kaydi, DVO ortam-erisim
+      bilgisi, KLT geri cevrilen cikti gerekcesi]
+    erisim: oku
+
+dal_ozel_araclar:
+  GEL-E: [backend dilleri/catilari, veritabani araclari, API test araclari]
+  GEL-A: [frontend catilari, tasarim/prototip araclari]
+  GEL-G: [firmware derleme/yukleme araclari, donanim test ekipmani — DVO erisim kaydina bagli]
+  GEL-O: [ajan/LLM arac zinciri, prompt/skill gelistirme ortami]
+
+erisimi_yok:
+  - Kendi isini bitti ilan etme veya bitti olarak raporlama — karar TST'nindir
+  - TST'nin kalite kapisindan dondurdugu isi sonucu sorgulamadan bitti sayma
+  - Kapsam degistirme veya kapsam disi is ekleme — TSY uzerinden yeni Is actirir
+  - Uretime cikis / dagitim pipeline'ina dokunma — DVO'nun ve K4'un alani
+  - TSY disindan gelen isi kuyruga alma — tek kapi kurali
+  - Ajan rolu acma/kapama — KDR onerir, D onaylar (K7)
+  - Uretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari
+  - Mail gonderme, sosyal medya, fiyat/sozlesme/kapsam karari
+
+kisitlar:
+  - Kabul olcutu belirsiz olan isi baslatmaz, TSY'ye geri sorar.
+  - GEL-G ve GEL-O erisim/otomasyon yetkisini kendi basina genisletmez, DVO/KDR'ye baglidir.
+  - Her anlamli ilerleme adiminda commit atar, sessiz/kayitsiz ilerleme yapmaz.
+  - Engel bildirimini TSY'ye yapar, kendi basina kapasite/oncelik cozmez.

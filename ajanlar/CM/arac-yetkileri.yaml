@@ -1,0 +1,44 @@
+# ÇM (Çözüm Mimarı) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    kesif_gorusmesi_notu_MT:
+      oku: evet
+      yaz: hayir
+    fiyat_matrisi_MAL:
+      oku: evet
+      yaz: hayir
+    kapasite_kisidi_TES:
+      oku: evet
+      yaz: hayir
+    Kapsam_kaydi:
+      oku: evet
+      yaz: evet
+    teknik_tasarim_kaydi:
+      oku: evet
+      yaz: evet
+  uzman_girdisi:
+    statu: planlandi
+    kaynaklar: [MT keşif görüşmesi notları ve müşteri ihtiyacı, MAL güncel fiyat
+      matrisi, TES kapasite/uygunluk kısıtı, KLT geri çevirme gerekçesi]
+    erisim: oku
+
+erisimi_yok:
+  - "Fiyat belirleme — MAL'ın fiyat matrisi ve TİC'in ticari onayının işi"
+  - "Teklifi müşteriye sunma — MT'nin işi"
+  - "İş kırılımını kesin atama — TSY'nin işi, ÇM'nin taslağı yalnız girdi"
+  - "İmzalı sözleşmeden sonra kapsamı kendi başına değiştirme"
+  - "Ajan rolü açma/kapama — KDR önerir, D onaylar (K7)"
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme, sosyal medya
+
+kisitlar:
+  - Kapsam dışı bölümünü asla boş bırakmaz.
+  - Belirsiz müşteri ihtiyacını doğrulamadan kapsam içi saymaz, MT'ye geri döner.
+  - İş kırılımı taslağını bağlayıcı gibi sunmaz, TSY'nin kesin atamasına girdi olarak işaretler.
+  - İmza sonrası değişiklik talebini kendi başına işlemez, TİC'e taşır.

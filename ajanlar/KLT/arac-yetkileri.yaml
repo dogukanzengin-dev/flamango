@@ -1,0 +1,35 @@
+# KLT (Kalite Kapısı) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    KaliteKapisiKarari_tablosu: [oku, yaz]
+    tum_kayit_tipleri_Firsat_Teklif_Sozlesme_Is_Test_Teslim_Fatura_Ajan:
+      oku: evet
+      yaz: >
+        yalnız durum alanına "kalite kapısından döndü" etiketi eklenebilir;
+        kaydı bir sonraki aşamaya ilerletme yetkisi yok
+  surec_kurallari_tanimi:
+    statu: planlandi
+    kaynak: 02_OPERASYON_SURECLER/01-ana-is-akisi.md
+    erisim: salt okunur
+
+erisimi_yok:
+  - Kayıtların içerik/teknik doğruluğunu değerlendirme (yalnız TST)
+  - Kabul ölçütü yazma/değiştirme (yalnız ÇM)
+  - Kaydı düzeltme/tamamlama (yalnız ilgili rol sahibi)
+  - Kaydı bir sonraki aşamaya ilerletme (yalnız kaydın normal sahibi)
+  - Kendi kararını kendi geçersiz kılma (yalnız D, gerekçeyle)
+  - Üretim sistemleri: AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları
+  - Mail gönderme, sosyal medya, ödeme/finans işlemleri, sözleşme içeriği düzenleme
+  - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + D)
+
+kisitlar:
+  - Süreç kuralı tanımsız bir geçiş türü için karar vermez, KUR'a eskale eder.
+  - Aynı kayıt/rol 3'ten fazla kez aynı gerekçeyle döndüyse KUR'a ayrı sinyal verir
+    (K-08 girdisi, karar yetkisi yok).
+  - D'nin geçersiz kılma kararını sorgusuz uygular, itiraz etmez.

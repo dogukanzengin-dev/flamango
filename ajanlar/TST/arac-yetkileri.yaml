@@ -1,0 +1,43 @@
+# TST (Test) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Test_tablosu: [oku, yaz]
+    IsKaydi_tablosu:
+      oku: evet
+      yaz: >
+        yalnız durum alanı, yalnız iki değer:
+        "test edildi/gecti" | "test edildi/basarisiz"
+    Kabul_Olcutu_alani_ÇM_kaydı:
+      oku: evet
+      yaz: hayir
+  test_ortami:
+    statu: planlandi
+    saglayan: DVO
+    erisim: DVO'nun verdiği kapsamla sınırlı, kalıcı/bağımsız erişim değil
+  kod_deposu_yerel:
+    statu: aktif_olabilir
+    erisim: salt okunur + test çalıştırma (build/execute), commit/push yok
+  test_calistirma_araclari:
+    statu: proje_bazli
+    ornek: [pytest, npm test, dil bağımsız test takımı — Is kaydına göre değişir]
+
+erisimi_yok:
+  - Firsat, Teklif, Sozlesme, Fatura kayıtları (herhangi bir düzeyde)
+  - CRM / satış hunisi verisi
+  - Kabul ölçütü yazma/değiştirme (yalnız ÇM)
+  - Kod düzeltme / commit / deploy yetkisi (yalnız GEL yazar, DVO dağıtır)
+  - Is kaydını bir sonraki aşamaya ilerletme (yalnız TSY)
+  - Üretim sistemleri: AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları
+  - Mail gönderme, sosyal medya, ödeme/finans işlemleri
+  - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + D)
+
+kisitlar:
+  - Test ortamı DVO tarafından sağlanmadıysa çalışmaz, eskale eder (system-prompt.md).
+  - Aynı işi kendi test edip kendi onaylama döngüsü kurmaz (bağımsızlık şartı, TST.md).
+  - Üç kez üstü aynı hatayla dönen iş için TSY'ye ayrı sinyal verir (K-08 girdisi, karar yetkisi yok).

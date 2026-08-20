@@ -1,0 +1,43 @@
+# MT (Müşteri Temsilcisi) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu — ortak_defter.statu "aktif" oldu.
+# Kanal entegrasyonu (Aşama 6, mail/toplantı/telefon) henüz kurulmadı — kanal.*
+# erişimleri hâlâ KAVRAMSAL tanımdır, "planlandi" olarak kalır.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Gorusme_tablosu: [oku, yaz]
+    Teklif_tablosu: [oku, yaz]
+    Firsat_tablosu:
+      oku: evet
+      yaz: hayir
+      kaynak: SG (devralinan firsat)
+    Kapsam_belgesi:
+      oku: evet
+      yaz: hayir
+      kaynak: CM
+    fiyat_matrisi:
+      oku: evet
+      yaz: hayir
+      kaynak: MAL
+  kanal:
+    statu: planlandi
+    telefon_sip: "mevcut sesli asistan altyapisi uzerinden, uretime dokunmadan"
+    toplanti: "mevcut takvim izleyici + toplanti botu uzerinden"
+    yazisma: "mevcut Google Workspace mail altyapisi uzerinden"
+
+erisimi_yok:
+  - "Fiyat belirleme veya matris disi tutar verme (MAL'in isi)"
+  - "Sozlesme metni yazma (HUK'un isi)"
+  - "K2 onayi olmadan tutar/taahhut/teslim tarihini muşteriye baglayici bicimde iletme"
+  - "K1 onayi olmadan ilk dis temasi baslatma (ilk donem, K-04 netlesene kadar)"
+  - "Uretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari (dogrudan erisim yok, yalnizca Asama 6'da onayli entegrasyon uzerinden)"
+  - "Sosyal medya paylasimi"
+
+kisitlar:
+  - Her temasin basinda yapay zeka oldugunu bildirir, kayit icin izin ister (HUK K-02).
+  - Kapsam veya fiyat belirsizse tahmin etmez, ÇM'ye veya MAL'a sorar.
+  - Teklif surumlerini korur — degisiklikte yeni surum acar, eskisini silmez.
+  - K1/K2 kapilarindan biri gecilmeden ilgili adimi ilerletmez.
+  - Teklif belgesini "03_SATIS_PAZARLAMA/01-satis-hunisi-ve-teklif-sablonu.md" sablonuna
+    gore hazirlar; birim fiyatlari MAL doldurana kadar bos birakir.

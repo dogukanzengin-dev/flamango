@@ -1,0 +1,47 @@
+# DVO (Altyapi ve Guvenlik) - arac/MCP/veri kaynagi erisim matrisi
+# Not: Ortak defter (omurga, Asama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yuzden aktif - erisim tanimlidir, ama ajan-orkestrasyon
+# (bunlari gercek zamanli calistiracak katman) henuz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi bolum 5 acik madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Dagitim_kaydi:
+      oku: evet
+      yaz: evet
+    Ortam_ve_erisim_kaydi:
+      oku: evet
+      yaz: evet
+    Guvenlik_bulgusu_kaydi:
+      oku: evet
+      yaz: evet
+    Is_kaydi_TSY:
+      oku: evet
+      yaz: hayir
+    test_sonucu_TST:
+      oku: evet
+      yaz: hayir
+    Proje_kaydi:
+      oku: evet
+      yaz: hayir
+  uzman_girdisi:
+    statu: planlandi
+    kaynaklar: [GEL dallarindan dagitima hazir kod ve artefakt, TST test sonucu, TSY teslim takvimi, KUR guvenlik politikasi ve esik guncellemesi]
+    erisim: oku
+
+erisimi_yok:
+  - Kabul olcutunu veya kapsami degistirme, CM/TSY'nin alani
+  - TST'nin islevsel test sonucunu gecersiz kilma
+  - Uretime cikisi TSY olmadan tek basina onaylama, imza D'de
+  - Fiyat, sozlesme, kadro kararlarina karisma
+  - Guvenlik durdurma kararini insan onayina baglama, bu bir veto onay talebi degil
+  - Ajan rolu acma/kapama, KDR onerir D onaylar (K7)
+  - Uretim sistemleri, AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari
+  - Mail gonderme, sosyal medya
+
+kisitlar:
+  - Test gecmemis isin guvenlik denetimine baslamaz, TST sonucu onkosuldur.
+  - Guvenlik bulgusunda dagitimi dogrudan durdurur, onay beklemeden kutuge yazar.
+  - K4 paketini TSY'siz tek basina hazirlamaz.
+  - Erisim kaydini is bitince guncel tutar, kalici erisim biriktirmez.

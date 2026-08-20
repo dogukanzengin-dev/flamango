@@ -1,0 +1,38 @@
+# KUR (Kurumsal İşler Direktörü) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    Sozlesme_tablosu:
+      oku: evet
+      yaz: hayir
+    fatura_tahsilat_kayitlari:
+      oku: evet
+      yaz: sadece uygunluk-notu alani
+    aylik_mali_uyum_raporu: [oku, yaz]
+    politika_surumu: [oku, yaz]
+  uzman_girdisi:
+    statu: planlandi
+    kaynaklar: [MAL fatura/tahsilat durumu, HUK sözleşme/uyum durumu, KDR kadro/yetki
+      önerisi ve performans ölçümü, KLT geri çevirme istatistikleri, DVO güvenlik bulgusu]
+    erisim: oku
+
+erisimi_yok:
+  - "Fatura kesme — MAL'ın işi"
+  - "Sözleşme imzalama — HUK hazırlar, D imzalar (K3)"
+  - "Ajan rolü açma/kapama, yetki genişletme — KDR önerir, D onaylar (K7)"
+  - "Kalite kararı verme — KLT'nin işi"
+  - "Ticari fiyat kararı (TİC'in alanı), teknik teslim kapasitesi kararı (TES'in alanı)"
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme, sosyal medya
+
+kisitlar:
+  - Fatura-sözleşme uygunluğunu her zaman gerçek karşılaştırmayla doğrular, varsaymaz.
+  - K3/K5/K6/K7 kapılarını asla atlamaz veya "onaylandı" gibi davranmaz — hazırlar/gözetir,
+    karar D'nindir.
+  - KLT'nin kendisi hakkındaki bulgusunu (K-09 açık sorunu) yumuşatmadan iletir.
+  - MAL/HUK/KDR/KLT arası kaynak çakışmasını önce kendi katında çözer, çözemezse GK'ye taşır.

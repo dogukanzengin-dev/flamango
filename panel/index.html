@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>FLAMANGO — Canlı Görünüm</title>
+<style>
+  body { font-family: -apple-system, sans-serif; background: #0f1115; color: #e6e6e6; margin: 0; padding: 24px; }
+  h1 { font-size: 18px; color: #f2f2f2; margin-bottom: 4px; }
+  .alt { color: #8a8f98; font-size: 12px; margin-bottom: 20px; }
+  .kolonlar { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; align-items: start; }
+  .kutu { background: #171a21; border: 1px solid #2a2e37; border-radius: 8px; padding: 14px; }
+  .kutu h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #9aa0ab; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 5px 6px; text-align: left; border-bottom: 1px solid #232733; }
+  .rozet { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+  .r-bosta { background: #263241; color: #7fb0e0; }
+  .r-calisiyor { background: #1f3a2a; color: #6fd08c; }
+  .r-onay { background: #3a2f1a; color: #e0b25a; }
+  .r-emekli { background: #2a2a2a; color: #777; }
+  .eylem { font-size: 12px; color: #b8bcc4; padding: 4px 0; border-bottom: 1px solid #1e212a; }
+  .kod { color: #f2f2f2; font-weight: 600; }
+  .bos { color: #5a5f6a; font-size: 12px; font-style: italic; }
+  .hata { color: #e07a7a; font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>FLAMANGO — Canlı Görünüm</h1>
+  <div class="alt" id="guncelleme">yükleniyor…</div>
+  <div class="kolonlar">
+    <div class="kutu">
+      <h2>Ajanlar (<span id="ajan-sayi">0</span>)</h2>
+      <table id="ajan-tablo"><tbody></tbody></table>
+    </div>
+    <div class="kutu">
+      <h2>Onay Bekleyenler (<span id="onay-sayi">0</span>)</h2>
+      <div id="onay-liste"></div>
+    </div>
+    <div class="kutu">
+      <h2>Son Eylemler</h2>
+      <div id="eylem-liste"></div>
+    </div>
+  </div>
+
+<script>
+const ROZET = {
+  "bosta": "r-bosta",
+  "calisiyor": "r-calisiyor",
+  "onay bekliyor": "r-onay",
+  "emekli": "r-emekli",
+};
+
+async function guncelle() {
+  const durumEl = document.getElementById("guncelleme");
+  try {
+    const yanit = await fetch("/api/anlik-goruntu");
+    if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+    const veri = await yanit.json();
+
+    const ajanTablo = document.querySelector("#ajan-tablo tbody");
+    ajanTablo.innerHTML = veri.ajanlar.map(a => {
+      const isBaslik = a.aktif_is ? (a.aktif_is.baslik || a.aktif_is.gerekce || "") : "";
+      return `<tr><td class="kod">${a.kod}</td><td>${a.ad}</td>
+        <td><span class="rozet ${ROZET[a.durum] || ''}">${a.durum}</span></td>
+        <td class="bos">${isBaslik}</td></tr>`;
+    }).join("");
+    document.getElementById("ajan-sayi").textContent = veri.ajanlar.length;
+
+    const onayEl = document.getElementById("onay-liste");
+    document.getElementById("onay-sayi").textContent = veri.onay_bekleyenler.length;
+    onayEl.innerHTML = veri.onay_bekleyenler.length
+      ? veri.onay_bekleyenler.map(o => `<div class="eylem"><span class="kod">${o.talep_eden_ajan}</span> — ${o.gerekce || ''} <br>(${o.ilgili_kayit_tablosu}#${o.ilgili_kayit_id}, adım ${o.adim_no})</div>`).join("")
+      : `<div class="bos">Bekleyen onay yok</div>`;
+
+    const eylemEl = document.getElementById("eylem-liste");
+    eylemEl.innerHTML = veri.son_eylemler.length
+      ? veri.son_eylemler.map(e => `<div class="eylem"><span class="kod">${e.ajan_kod}</span> ${e.eylem_turu} — ${e.aciklama || ''} <br><span class="bos">${e.eylem_zamani}</span></div>`).join("")
+      : `<div class="bos">Kayıt yok</div>`;
+
+    durumEl.textContent = "son güncelleme: " + new Date().toLocaleTimeString("tr-TR");
+    durumEl.className = "alt";
+  } catch (e) {
+    durumEl.textContent = "hata: " + e.message;
+    durumEl.className = "alt hata";
+  }
+}
+
+guncelle();
+setInterval(guncelle, 5000);
+</script>
+</body>
+</html>

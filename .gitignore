@@ -1,0 +1,4 @@
+.env
+__pycache__/
+calisma/
+omurga/defter.db

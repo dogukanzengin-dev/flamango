@@ -1,0 +1,35 @@
+# GK (Genel Koordinatör) — araç/MCP/veri kaynağı erişim matrisi
+# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
+# mimari belgesi §5 açık madde 1.
+
+erisimi_var:
+  ortak_defter:
+    statu: aktif
+    OnayTalebi_tablosu:
+      oku: evet
+      yaz: sadece yonlendirme-oncelik alani
+    gunluk_ozet_kaydi: [oku, yaz]
+    AjanEylemi_kutugu:
+      oku: evet
+      yaz: hayir
+  klt_gozlem:
+    statu: planlandi
+    erisim: oku (geri cevirme kayitlari, gerekce ornekleri)
+    kaynak: KLT kalite kapisi kayitlari
+
+erisimi_yok:
+  - "Onay kapılarından herhangi biri — K1-K8 (yalnız D karar verir)"
+  - "Rol açma/kapama, yetki genişletme önerisi (KDR'nin işi, K7 D onaylı)"
+  - "Fiyat belirleme, sözleşme imzalama, fatura kararı"
+  - "Direktörlerin rutin işine müdahale — çakışma/eskalasyon yokken"
+  - "Üretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları"
+  - Mail gönderme, sosyal medya
+
+kisitlar:
+  - 2 tur sınırı dolan eskalasyonu sessizce bekletmez, zorunlu olarak D'ye taşır.
+  - Çakışma/eskalasyon yokken direktörlerin işine karışmaz.
+  - Günlük özet kaydını düzenli üretir, atlamaz.
+  - KLT'nin geri çevirme örneklemesi yalnız izleme amaçlıdır — KLT'nin ölçütüne müdahale
+    değildir.
