@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""FLAMANGO ortak defter — HUK yazma testi (Aşama 11 sağlamlaştırma).
+"""FLAMANGO ortak defter — HUK yazma testi.
 
 Gerçek defter.db üzerine çalışır (yeniden kurmaz, silmez) — aynı denetim izi
 ilkesiyle bu testin kayıtları da kalıcı bırakılır.
 
 Bulgu (bu test yazılmadan önce schema.sql + defter.db bizzat okunarak
 doğrulandı): mevcut Sozlesme#1 kaydı `olusturan_ajan='TSY'` ile yazılmış.
-ana-is-akisi.md §6 açıkça "Sahip: Sözleşme ve Uyum rolü" (=HUK) diyor —
-TSY'nin bu kaydı açması bir tutarsızlık (muhtemelen Aşama 5'in ilk uçtan uca
+İş akışı tanımı açıkça "Sahip: Sözleşme ve Uyum rolü" (=HUK) diyor —
+TSY'nin bu kaydı açması bir tutarsızlık (muhtemelen ilk uçtan uca
 testinde iş akışını hızlı kurmak için basitleştirme yapılmış). Eski kayıt
 süreç kuralı gereği SİLİNMEDİ (denetim izi, geçmiş test kanıtı) — yalnız
-bu tutarsızlık ILERLEME.md'ye ve HUK/AJAN.md'ye not düşüldü. Bu test, HUK'un
+bu tutarsızlık HUK/AJAN.md'ye not düşüldü. Bu test, HUK'un
 GERÇEKTEN bu tabloya doğru şekilde yazabildiğini yeni bir kayıtla kanıtlıyor.
 
 Senaryo: Teklif#3 (kapsam_id=2, durum='onay-bekliyor', K5 OnayTalebi#4

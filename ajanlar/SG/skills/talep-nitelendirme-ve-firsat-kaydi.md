@@ -25,5 +25,5 @@ Fiyat sorusuna cevap vermek veya randevu teklif etmek nitelendirme değil, satı
 
 ## Sık hata: "elenen fırsatı silme"
 Elenen fırsat gerekçesiyle arşivde kalır. Silinirse "eleme kalitesi geriye dönük ölçülecek"
-ilkesi (rol kartı) uygulanamaz hale gelir — TİC'in eleme kriterini gözden geçirme verisi
+ilkesi (rol tanımı) uygulanamaz hale gelir — TİC'in eleme kriterini gözden geçirme verisi
 kaybolur.

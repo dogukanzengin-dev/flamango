@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FLAMANGO ortak defter — ek uçtan uca senaryo testleri (Aşama 11 sağlamlaştırma).
+"""FLAMANGO ortak defter — ek uçtan uca senaryo testleri.
 
 uctan-uca-test.py'nin bıraktığı GERÇEK defter.db üzerine çalışır (yeniden kurmaz,
 silmez) — aynı denetim izi ilkesiyle bu testin kayıtları da kalıcı bırakılır.
@@ -7,12 +7,11 @@ silmez) — aynı denetim izi ilkesiyle bu testin kayıtları da kalıcı bırak
 Senaryo A: Reddedilen teklif sonrası yeniden teklif (Teklif.surum alanı).
 Senaryo B: K7 — yeni ajan rolü açma onayı (OnayTalebi.adim_no = 'B',
            ilgili_kayit_tablosu='Ajan'). Bu senaryo şemadaki bir tip uyuşmazlığını
-           da ortaya çıkarır: adim_no INTEGER olarak tanımlı ama ana-is-akisi.md
-           "Onay kapıları" tablosunda K7 harfle ('B') gösteriliyor; ilgili_kayit_id
+           da ortaya çıkarır: adim_no INTEGER olarak tanımlı ama onay kapıları tablosunda K7 harfle ('B') gösteriliyor; ilgili_kayit_id
            INTEGER ama Ajan tablosunun birincil anahtarı kod (TEXT). SQLite gevşek
            tipleme sayesinde ikisi de hatasız yazılıyor — ama bu güvenilir bir
-           garanti değil, yalnız SQLite'a özgü bir davranış. Bulgu ILERLEME.md'ye
-           işlendi, schema.sql yorumları güncellendi.
+           garanti değil, yalnız SQLite'a özgü bir davranış. Bulgu schema.sql
+           yorumlarına işlendi.
 """
 import sqlite3
 import os
@@ -141,7 +140,7 @@ else:
     print("SENARYO B GEÇTİ — SQLite gevşek tiplemesi 'B' harfini ve TEXT kod'u sorunsuz kabul etti "
           "(ama bu PostgreSQL gibi katı tipli bir motora geçişte kırılır — mimari notu).")
 
-# D reddeder — kadro artışı gerekçesiz bulunuyor (gerçekçi test verisi)
+# Kurucu reddeder — kadro artışı gerekçesiz bulunuyor (gerçekçi test verisi)
 con.execute(
     "UPDATE OnayTalebi SET durum='reddedildi', karar_veren='Kurucu', karar_zamani=? WHERE id=?",
     (NOW, onay_kadro_id),
@@ -149,7 +148,7 @@ con.execute(
 con.execute(
     "UPDATE Ajan SET durum='pasif' WHERE kod=?", (gecici_kod,)
 )
-eylem("KDR", "durum-degistirdi", "Ajan", 0, f"D reddetti — {gecici_kod} pasif kaldı, süreç kuralı gereği (gerekçesiz kadro büyümesi reddedildi)")
+eylem("KDR", "durum-degistirdi", "Ajan", 0, f"Kurucu reddetti — {gecici_kod} pasif kaldı, süreç kuralı gereği (gerekçesiz kadro büyümesi reddedildi)")
 
 durum_kontrolu = con.execute("SELECT durum FROM Ajan WHERE kod=?", (gecici_kod,)).fetchone()[0]
 assert durum_kontrolu == "pasif", f"Senaryo B ret sonrası durum hatalı: {durum_kontrolu}"

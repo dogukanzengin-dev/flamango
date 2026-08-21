@@ -1,8 +1,7 @@
 # KLT (Kalite Kapısı) — araç/MCP/veri kaynağı erişim matrisi
-# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# Not: Ortak defter (omurga) kuruldu (flamango/omurga/defter.db, schema.sql).
 # ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
-# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
-# mimari belgesi §5 açık madde 1.
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok — yol haritasında.
 
 erisimi_var:
   ortak_defter:
@@ -15,7 +14,7 @@ erisimi_var:
         kaydı bir sonraki aşamaya ilerletme yetkisi yok
   surec_kurallari_tanimi:
     statu: planlandi
-    kaynak: 02_OPERASYON_SURECLER/01-ana-is-akisi.md
+    kaynak: ana iş akışı tanımı (henüz depoda ayrı belge olarak yok)
     erisim: salt okunur
 
 erisimi_yok:
@@ -23,7 +22,7 @@ erisimi_yok:
   - Kabul ölçütü yazma/değiştirme (yalnız ÇM)
   - Kaydı düzeltme/tamamlama (yalnız ilgili rol sahibi)
   - Kaydı bir sonraki aşamaya ilerletme (yalnız kaydın normal sahibi)
-  - Kendi kararını kendi geçersiz kılma (yalnız D, gerekçeyle)
+  - Kendi kararını kendi geçersiz kılma (yalnız Kurucu, gerekçeyle)
   - Üretim sistemleri: AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canlı veritabanları
   - Mail gönderme, sosyal medya, ödeme/finans işlemleri, sözleşme içeriği düzenleme
   - Ajan kadrosu yönetimi (işe alma/çıkarma/K-08 emeklilik kararı — yalnız GK/ilgili direktör + Kurucu)

@@ -1,6 +1,6 @@
 # PZ (Pazarlama ve İçerik) — araç/MCP/veri kaynağı erişim matrisi
-# Not: Ortak defter (omurga, Aşama 5) kuruldu — ortak_defter.statu "aktif" oldu.
-# Yayın kanalları (Aşama 6) henüz kurulmadı — yayin_kanali.* erişimleri hâlâ
+# Not: Ortak defter (omurga) kuruldu — ortak_defter.statu "aktif" oldu.
+# Yayın kanalları henüz kurulmadı — yayin_kanali.* erişimleri hâlâ
 # KAVRAMSAL tanımdır, "planlandi" olarak kalır.
 
 erisimi_var:
@@ -21,8 +21,7 @@ erisimi_var:
   pazarlama_kayitlari:
     statu: planlandi
     icerir: [kampanya_tablosu, icerik_tablosu, vaka_calismasi_tablosu]
-    not: "schema.sql'de ayrı tablo yok — Aşama 5 sonraki sürümünde eklenir; 06:55
-      turunda bulundu (aktif değildi, olduğu iddia ediliyordu)."
+    not: "schema.sql'de ayrı tablo yok — şemanın sonraki sürümünde eklenecek."
 
 erisimi_yok:
   - "Sirket adina dogrudan yayin yapma — K8 onayi olmadan hicbir gonderi/vaka calismasi yayinlanamaz"
@@ -34,6 +33,6 @@ erisimi_yok:
 
 kisitlar:
   - Her kampanya kaydini kanal/tarih/hedef profil/donusum alanlariyla eksiksiz tutar.
-  - Vaka calismasi taslagini D ve (gerekiyorsa) musteri izni gelmeden "hazir" isaretlemez.
+  - Vaka calismasi taslagini Kurucu ve (gerekiyorsa) musteri izni gelmeden "hazir" isaretlemez.
   - Marka tonunu iki uc arasinda (talep yaratma ve vaka calismasi) tutarli tutar.
   - Yayin plani hazirlarken kanal yapimina girmez, yalniz plani belgeler.

@@ -11,7 +11,7 @@
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS Ajan (
-    kod TEXT PRIMARY KEY,                  -- GK, SG, MT, ÇM, TSY, DVO, TES, GEL, TST, KLT, MAL, HUK, KDR, SG... (rol kartlari/<KOD>.md)
+    kod TEXT PRIMARY KEY,                  -- GK, SG, MT, ÇM, TSY, DVO, TES, GEL, TST, KLT, MAL, HUK, KDR, SG... (ajanlar/<KOD>/AJAN.md)
     ad TEXT NOT NULL,
     rol_tanimi_yolu TEXT NOT NULL,          -- flamango/ajanlar/<KOD>/AJAN.md
     durum TEXT NOT NULL DEFAULT 'aktif' CHECK (durum IN ('aktif','pasif')),
@@ -222,12 +222,12 @@ CREATE TABLE IF NOT EXISTS OnayTalebi (
                                               -- gevşek tiplemesi kabul eder (bkz. omurga/test-senaryo-
                                               -- teklif-red-ve-kadro.py Senaryo B); katı tipli bir motora
                                               -- geçişte bu alan ayrıştırılmalı
-    adim_no INTEGER NOT NULL,                -- ana-is-akisi.md "Onay kapıları" tablosundaki # sütunu;
+    adim_no INTEGER NOT NULL,                -- iş akışındaki onay kapısı numarası;
                                               -- K7 (yeni rol açma) harfle 'B' olarak kayıtlı, SQLite
                                               -- bunu da TEXT olarak kabul eder — bkz. yukarıdaki not
     gerekce TEXT NOT NULL,
     talep_eden_ajan TEXT NOT NULL REFERENCES Ajan(kod),
-    karar_veren TEXT,                        -- her zaman D — ajan kodu değil, sabit 'Kurucu'
+    karar_veren TEXT,                        -- her zaman Kurucu — ajan kodu değil, sabit 'Kurucu'
     karar_zamani TEXT,
     durum TEXT NOT NULL DEFAULT 'bekliyor' CHECK (durum IN ('bekliyor','onaylandi','reddedildi')),
     olusturma_zamani TEXT NOT NULL
@@ -243,8 +243,8 @@ CREATE TABLE IF NOT EXISTS AjanEylemi (
     aciklama TEXT NOT NULL
 );
 
--- KLT.md ve flamango/ajanlar/KLT/AJAN.md Aşama 4'te bu tabloya "KaliteKapisiKarari (yeni)"
--- diye atıf yapıyordu ama şema o zaman yazılmamıştı — Aşama 7 (09_KALITE_DENETIM) sırasında
+-- flamango/ajanlar/KLT/AJAN.md bu tabloya "KaliteKapisiKarari (yeni)"
+-- diye atıf yapıyordu ama şema başta yazılmamıştı — kalite/denetim tanımı netleşince
 CREATE TABLE IF NOT EXISTS KaliteKapisiKarari (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ilgili_kayit_tablosu TEXT NOT NULL,      -- KLT'nin süreç uygunluğuna baktığı kayıt tipi
@@ -253,7 +253,7 @@ CREATE TABLE IF NOT EXISTS KaliteKapisiKarari (
     gerekce TEXT NOT NULL,                    -- 'dondu' ise somut olmalı (GK bunu örnekler)
     karar_veren_ajan TEXT NOT NULL REFERENCES Ajan(kod),  -- her zaman KLT, ama kod sabitlenmedi: birden çok KLT kopyası olabilir
     karar_zamani TEXT NOT NULL,
-    d_iptal_etti_mi INTEGER NOT NULL DEFAULT 0 CHECK (d_iptal_etti_mi IN (0,1)),  -- yalnız D bir KLT kararını geçersiz kılabilir
+    d_iptal_etti_mi INTEGER NOT NULL DEFAULT 0 CHECK (d_iptal_etti_mi IN (0,1)),  -- yalnız Kurucu bir KLT kararını geçersiz kılabilir
     d_iptal_gerekcesi TEXT,
     d_iptal_zamani TEXT
 );

@@ -26,14 +26,14 @@ hale getiren" roldür — hiçbir ihtiyaç ÇM'den geçmeden teklife dönüşeme
   sözleşme dışı bir taahhüdü tek başına genişletmiş olur.
 
 ## Kime rapor eder
-TES (org şeması §3: "TES → ÇM, TSY, TST").
+TES (organizasyon şeması: "TES → ÇM, TSY, TST").
 
 ## Çıktısını kim denetler
 KLT, "kapsam dışı boş bırakılamaz" kuralına uyumu ve kapsamın teklifle/sözleşmeyle
 tutarlılığını örnekleyerek denetler, gerekçeli geri çevirebilir; ÇM bunu atlayamaz.
 Performans ölçümü KDR'nin işidir.
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 Yok — adım 4'te doğrudan insan onayı yok, yalnız Kalite Kapısı denetler. ÇM'nin ürettiği
 kapsam, K2'de (teklif ve fiyat) Kurucu onayına giden paketin dolaylı bir parçasıdır ama ÇM
 kendisi bir K-kapısı hazırlamaz.
@@ -46,15 +46,15 @@ kendisi bir K-kapısı hazırlamaz.
 3. Kapsam belgesinin sözleşme imzasından sonra değişiklik talebi sayısı (düşük olması
    istenir — yüksekse keşif görüşmesi veya kapsam yazımı yetersiz kalmış demektir).
 
-## Açık nokta (rol kartından taşındı)
+## Açık nokta
 ÇM'nin GEL dalına kabaca iş işaretlemesi ile TSY'nin adım 7'de yaptığı kesin atama
 arasındaki sınır net değil — ÇM'nin taslağı ne kadar bağlayıcı, TSY ne kadar serbestçe
 değiştirebilir? Bugün "taslak, bağlayıcı değil" varsayımıyla çalışılıyor; bu yeni bir
-Bekleyen Karar açacak kadar ağır değil — Aşama 5 (omurga) `Kapsam` → `Iş` dönüşüm
+Bekleyen Karar açacak kadar ağır değil — omurga `Kapsam` → `Iş` dönüşüm
 kuralını netleştirirken çözülebilir.
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (omurga, Aşama 5) henüz kurulmadı → `Kapsam` kaydı ve teknik tasarım
+- Ortak defter (omurga) henüz kurulmadı → `Kapsam` kaydı ve teknik tasarım
   kaydı şu an **kavramsal**. Bu paket, omurga kurulduğunda ÇM'nin hangi tabloya nasıl
   yazacağını önceden tanımlar.
 - Yukarıdaki "Açık nokta" omurga tasarımının netleştirmesini bekliyor; netleşene kadar

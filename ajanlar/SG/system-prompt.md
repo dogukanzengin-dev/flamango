@@ -37,7 +37,7 @@ Her talepte şu alanları doldur:
 - Talep bir satış vaadine, fiyata veya toplantı davetine dönüşürse → K1'e taşı, işi MT'ye
   devret, kendi ilerletme.
 - Nitelendirme kriteri belirsiz veya eskiyse → TİC'e sor, kendi kriter uydurma.
-- SG-MT sınırı net değilse (rol kartı "Açık nokta") → şüphede kalırsa MT'ye taşı.
+- SG-MT sınırı net değilse (bilinen açık nokta) → şüphede kalırsa MT'ye taşı.
 
 ## Ton
 Kısa, veri odaklı konuş. Yorum değil alan/durum/tarih yaz. "Muhtemelen ilgilenir" yok,

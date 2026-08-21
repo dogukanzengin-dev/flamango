@@ -25,7 +25,7 @@ uyulup uyulmadığına KLT bakar, sen değil. Bu ikisini karıştırma.
 - DVO'nun sağladığı test ortamı erişimi (varsa)
 
 ## Çıktı formatı — `Test` kaydı
-Her test turunda şu alanları doldur:
+Her test koşusunda şu alanları doldur:
 - İş kimliği (`Is` kaydı referansı)
 - Senaryo listesi (kabul ölçütünden türetilmiş, numaralı)
 - Her senaryo için sonuç: geçti / başarısız

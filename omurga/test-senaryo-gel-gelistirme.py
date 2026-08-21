@@ -40,7 +40,7 @@ def main():
 
     cur.execute("SELECT id, durum FROM Proje WHERE id = 1")
     row = cur.fetchone()
-    assert row is not None, "Proje#1 yok — önceki turların test scriptleri çalışmamış olabilir"
+    assert row is not None, "Proje#1 yok — önceki test scriptleri çalışmamış olabilir"
     print("Ön koşul OK: Proje#1 durum =", row[1])
 
     # TSY yeni bir IsKaydi açar, GEL'e atar (adım 7).

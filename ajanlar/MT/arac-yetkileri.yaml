@@ -1,6 +1,6 @@
 # MT (Müşteri Temsilcisi) — araç/MCP/veri kaynağı erişim matrisi
-# Not: Ortak defter (omurga, Aşama 5) kuruldu — ortak_defter.statu "aktif" oldu.
-# Kanal entegrasyonu (Aşama 6, mail/toplantı/telefon) henüz kurulmadı — kanal.*
+# Not: Ortak defter (omurga) kuruldu — ortak_defter.statu "aktif" oldu.
+# Kanal entegrasyonu (mail/toplantı/telefon) henüz kurulmadı — kanal.*
 # erişimleri hâlâ KAVRAMSAL tanımdır, "planlandi" olarak kalır.
 
 erisimi_var:
@@ -31,7 +31,7 @@ erisimi_yok:
   - "Sozlesme metni yazma (HUK'un isi)"
   - "K2 onayi olmadan tutar/taahhut/teslim tarihini muşteriye baglayici bicimde iletme"
   - "K1 onayi olmadan ilk dis temasi baslatma (ilk donem, K-04 netlesene kadar)"
-  - "Uretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari (dogrudan erisim yok, yalnizca Asama 6'da onayli entegrasyon uzerinden)"
+  - "Uretim sistemleri — AAT panosu, TAKEP entegrasyonu, sesli asistan/SIP, canli veritabanlari (dogrudan erisim yok, yalnizca onayli entegrasyon uzerinden)"
   - "Sosyal medya paylasimi"
 
 kisitlar:

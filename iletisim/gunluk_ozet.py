@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FLAMANGO gunluk ozet.
 
-Aşama 12 (00-SABAH-OZETI.md) el yaziyla yazilan bir belge; bu script onun
+Gunluk ozet el yaziyla yazilan bir belgeydi; bu script onun
 sayisal girdisini otomatikleştirir — omurga/defter.db'den o gunun hareketini
 ve bekleyen onaylari cikarip onay kanalina yapistirilabilir kisa bir metin uretir.
 Salt-okunur; hicbir kayit degistirmez.

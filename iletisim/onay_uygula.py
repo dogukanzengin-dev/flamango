@@ -3,7 +3,7 @@
 
 Kurucu'nun onay kanalinda verdigi "ONAYLA <id>" / "REDDET <id> <gerekce>" yanitini
 omurga/defter.db'ye isler. Karar veren HER ZAMAN 'Kurucu' sabitidir (schema.sql,
-OnayTalebi.karar_veren yorumu) — bu script D disinda kimseye karar yetkisi
+OnayTalebi.karar_veren yorumu) — bu script Kurucu disinda kimseye karar yetkisi
 vermez, sadece Kurucu'nun onay kanalinda yazdigi metni deftere gecirir.
 
 Kullanim:
@@ -55,15 +55,15 @@ def uygula(karar, onay_id, gerekce=None):
             (yeni_durum, zaman, onay_id),
         )
         # NOT: AjanEylemi.ajan_kod, Ajan(kod) FK'sine bagli ve 'Kurucu' orada bir satir
-        # degil (Ajan tablosu yalnizca yapay zeka ajanlarini tutar, D bir ajan degil).
+        # degil (Ajan tablosu yalnizca yapay zeka ajanlarini tutar, Kurucu bir ajan degil).
         # Bu yuzden Kurucu'nun karari icin ayrica AjanEylemi satiri ACILMAZ — OnayTalebi
         # zaten karar_veren='Kurucu' + karar_zamani + durum ile tam denetim izini tasiyor,
         # ikinci bir kayit cift kaynak yaratirdi. Ilk yazimda AjanEylemi'ne 'Kurucu' ile
         # satir eklenmeye calisilmis, test sirasinda FK ihlaliyle patladigi icin
-        # kaldirildi (bkz. ILERLEME.md 04:30 turu).
+        # kaldirildi.
         if gerekce:
             conn.execute(
-                "UPDATE OnayTalebi SET gerekce = gerekce || ' | D reddi: ' || ? WHERE id = ? AND durum = 'reddedildi'",
+                "UPDATE OnayTalebi SET gerekce = gerekce || ' | Kurucu reddi: ' || ? WHERE id = ? AND durum = 'reddedildi'",
                 (gerekce, onay_id),
             )
         conn.commit()

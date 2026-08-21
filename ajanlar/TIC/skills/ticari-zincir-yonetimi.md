@@ -39,7 +39,7 @@ dönem sonunda satış hedefi/kota raporu üretilirken.
 - **TES'e sormadan kapasite/teslim tarihi sözü vermek.** TES'in alanına tek taraflı
   giriş olur, adım 7-10 planlamasını fiili durumla karşı karşıya bırakır.
 - **Fiyat matrisini kendi başına değiştirmek.** "Ayrı Fiyatlandırma rolü" reddi
-  (org şeması §6) kararını geçersiz kılar — matris MAL'ın işi, TİC yalnız uygulanır
+  (organizasyon kararı) kararını geçersiz kılar — matris MAL'ın işi, TİC yalnız uygulanır
   fiyatı onaylar/reddeder.
 - **Kendi onayını K2'nin yerine koymak.** Teklif TİC onayından sonra da Kurucu'nun onayı
   şart; "ben onayladım, Kurucu'ya sormaya gerek yok" yaklaşımı K2 kapısını atlar.

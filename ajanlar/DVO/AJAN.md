@@ -26,8 +26,8 @@ TES dahil hiçbir teslim baskısıyla geçersiz kılınamaz.
   say" derse, iki bağımsız veto hattını birleştirmiş ve TST'nin kararını gasp etmiş olur.
 
 ## Kime rapor eder
-**Çift bağ, bilinçli:** teknik/günlük işte TES'e (org şeması §3), güvenlik konularında
-doğrudan KUR'a (org şeması §3: "ama güvenlik konularında doğrudan KUR'a rapor eder").
+**Çift bağ, bilinçli:** teknik/günlük işte TES'e (organizasyon şeması), güvenlik konularında
+doğrudan KUR'a (organizasyon şeması: "ama güvenlik konularında doğrudan KUR'a rapor eder").
 Bu iki hat çakışırsa (ör. TES teslim takvimini hızlandırmak isterken DVO güvenlik
 gerekçesiyle durdurursa) güvenlik hattı üstündür — K-10'daki çalışma varsayımı.
 
@@ -36,7 +36,7 @@ KLT, dağıtım/güvenlik zincirini örnekleyerek denetler, gerekçeli geri çev
 bunu atlayamaz. TST'nin işlevsel test kararına DVO karışmaz, DVO'nun güvenlik kararına
 da TST karışmaz. Performans ölçümü KDR'nin işidir.
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 K4 (üretime çıkış / müşteriye teslim — TSY + DVO hazırlar, Kurucu onaylar). DVO'nun güvenlik
 nedeniyle bir dağıtımı durdurması insan onayı **gerektirmez** — bu bir veto, bir onay
 talebi değil; durdurma kararı doğrudan uygulanır, kütüğe yazılır, sonrasında TES/GK/Kurucu
@@ -49,17 +49,17 @@ bilgilendirilir.
 3. Erişim kaydının güncellik oranı (kim hangi ortama erişiyor sorusunun her an
    cevaplanabilir olması).
 
-## Açık nokta (rol kartından taşındı)
+## Açık nokta
 Çift bağ gereği bir dağıtımı güvenlik gerekçesiyle durdurduğunda TES'in teslim
-takvimine itiraz hakkı olup olmadığı `BEKLEYEN-KARARLAR.md` içindeki **K-10**'da açık
+takvimine itiraz hakkı olup olmadığı bekleyen karar maddesi **K-10**'da açık
 soru olarak duruyor. Bu paket K-10'daki ön öneriyi çalışma varsayımı olarak kullanır:
 güvenlik vetosu her zaman üstün gelir, TES yalnız takvim etkisini GK'ye eskalasyon
-olarak bildirebilir. D bu varsayımı K-10'da değiştirirse bu paket de güncellenmelidir.
-Ayrıca rol kartındaki §7 büyüme eşiği (müşteri verisi barındırma başlarsa DVO ikiye
+olarak bildirebilir. Kurucu bu varsayımı K-10'da değiştirirse bu paket de güncellenmelidir.
+Ayrıca büyüme eşiği (müşteri verisi barındırma başlarsa DVO ikiye
 ayrılır — Altyapı / Güvenlik) bugün için geçerli değil, yeni karar maddesi gerektirmez.
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (omurga, Aşama 5) kuruldu ve dağıtım/güvenlik bulgusu kaydı artık
+- Ortak defter (omurga) kuruldu ve dağıtım/güvenlik bulgusu kaydı artık
   GERÇEK bir kayıtla test edildi (aşağıya bak). Ancak şema netleştirilince şu iki
   boşluk ortaya çıktı — yeni tablo/alan **açılmadı**, Kurucu kararı gerekir (kural 1):
   1. **Ortam/erişim kaydı** (kim hangi ortama ne zaman erişti) için ayrı bir tablo
@@ -81,7 +81,7 @@ ayrılır — Altyapı / Güvenlik) bugün için geçerli değil, yeni karar mad
   doğrulandı.
 - Senaryo B: DVO (simüle) güvenlik bulgusuyla dağıtımı durdurdu → `AjanEylemi` id=22,
   aynı Teslim#1'e bağlı, `aciklama` alanında veto açıkça işaretli, Kurucu onayı
-  gerektirmediği (rol kartıyla tutarlı) doğrulandı.
+  gerektirmediği (rol tanımıyla tutarlı) doğrulandı.
 - Doğrulama sorgusu: Teslim#1'e bağlı DVO kaydı sayısı = 2 (beklenen değerle eşleşti).
 
 **Sonuç: DVO'nun dağıtım/güvenlik bulgusu kaydı `AjanEylemi` tablosuna, ilgili

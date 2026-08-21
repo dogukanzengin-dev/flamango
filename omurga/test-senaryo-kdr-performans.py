@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FLAMANGO ortak defter — KDR performans raporu okuma testi (Aşama 11 sağlamlaştırma).
+"""FLAMANGO ortak defter — KDR performans raporu okuma testi.
 
 KDR'nin Ajan tablosuna yazma yetkisi (yeni rol ekleme/durum değiştirme, K7 akışı)
 zaten `test-senaryo-teklif-red-ve-kadro.py` Senaryo B'de fiilen test edilmişti —
@@ -67,7 +67,7 @@ else:
 # tamamlama süresi ayrı ham veri gerektirir (IsKaydi.baslama/bitis zaman damgası gibi) —
 # AjanEylemi.eylem_zamani tek başına süre hesaplamaya yeter (iki eylem arası fark),
 # ama "kalite kapısından dönme sayısı" için KaliteKapisiKarari tablosuyla JOIN gerekir,
-# bu turda test edilmedi (düşük öncelik, sonraki tur).
+# burada test edilmedi (düşük öncelik).
 print("\nNOT: 'kalite kapısından dönme sayısı' ölçütü KaliteKapisiKarari ile JOIN "
       "gerektirir, bu script yalnız AjanEylemi tek-tablo agregasyonunu test etti "
       "(kapsam bilinçli daraltıldı, süreç kuralı gereği).")

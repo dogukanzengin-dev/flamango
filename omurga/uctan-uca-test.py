@@ -123,7 +123,7 @@ cur = con.execute(
     (teklif_id, "FLAMANGO / Test Müşteri A.Ş.", 80000.0, "imzalandi", "TSY", NOW),
 )
 sozlesme_id = cur.lastrowid
-eylem("TSY", "olusturdu", "Sozlesme", sozlesme_id, "Sözleşme D imzasıyla kesinleşti")
+eylem("TSY", "olusturdu", "Sozlesme", sozlesme_id, "Sözleşme Kurucu imzasıyla kesinleşti")
 
 # 7. Proje + IsKaydi (adım 7)
 cur = con.execute(

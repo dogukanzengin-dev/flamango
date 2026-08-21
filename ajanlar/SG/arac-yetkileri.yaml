@@ -1,8 +1,7 @@
 # SG (Satış Geliştirme) — araç/MCP/veri kaynağı erişim matrisi
-# Not: Ortak defter (omurga, Aşama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# Not: Ortak defter (omurga) kuruldu (flamango/omurga/defter.db, schema.sql).
 # ortak_defter.statu bu yüzden "aktif" — erişim tanımlıdır, ama ajan-orkestrasyon
-# (bunları gerçek zamanlı çalıştıracak katman) henüz yok, bkz. 06_TEKNOLOJI_MIMARI
-# mimari belgesi §5 açık madde 1.
+# (bunları gerçek zamanlı çalıştıracak katman) henüz yok — yol haritasında.
 
 erisimi_var:
   ortak_defter:

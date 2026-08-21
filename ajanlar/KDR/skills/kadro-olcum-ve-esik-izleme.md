@@ -4,11 +4,11 @@
 1. `AjanEylemi` kütüğünden ilgili ajanın son dönem hareketlerini çek.
 2. Üç metriği hesapla: kalite kapısından dönme sayısı (KLT geri çevirme), iş tamamlama
    süresi (iş açılış → kapanış), eskalasyon oranı (KUR/Kurucu'ya taşınan iş / toplam iş).
-3. Ölçütü kendi icat etme — KLT'nin veya org şemasının tanımladığı eşiği kullan. Eşik
+3. Ölçütü kendi icat etme — KLT'nin veya organizasyon şemasının tanımladığı eşiği kullan. Eşik
    yoksa "ölçüt tanımsız" diye işaretle, sayı üretip yorumlama.
 4. `Ajan` kaydına ve yetki matrisine yaz, tarihle damgala.
 
-## 2. Büyüme eşiği izleme (§7)
+## 2. Büyüme eşiği izleme
 1. İlgili hacim verisini (fatura sayısı, proje sayısı, fırsat sayısı) topla.
 2. Eşiğe ne kadar kaldığını hesapla, dolmadıysa bekle — erken öneri üretme.
 3. Eşik dolduğunda öneriyi tek sayfa hazırla: hangi rol, neden ayrışmalı/büyümeli, hangi
@@ -28,7 +28,7 @@
 ## Sık hata: "ölçütü kendin icat etme"
 KDR bir ajanı "yavaş" veya "başarısız" diye nitelerken kendi eşiğini uydurursa, KLT'nin
 ölçüt sahipliği ihlal edilir. KDR yalnız ölçer ve raporlar; "iyi/kötü" sınırını çizen KLT
-ve org şemasıdır.
+ve organizasyon şemasıdır.
 
 ## Sık hata: "eşik dolmadan öneri üretme"
 Büyüme eşiği (örn. 20. fatura) dolmadan "muhtemelen ayrışmalı" diye öneri hazırlamak veri

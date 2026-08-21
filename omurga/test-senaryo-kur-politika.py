@@ -19,11 +19,11 @@ def main():
     onceki = cur.execute(
         "SELECT COUNT(*) FROM AjanEylemi WHERE ajan_kod='KUR'"
     ).fetchone()[0]
-    # NOT: KUR'un 1 kaydı zaten var (06:40 turu, rol emekliliği senaryosu -- KDR'nin
+    # NOT: KUR'un 1 kaydı zaten var (rol emekliliği senaryosu -- KDR'nin
     # emeklilik önerisini Kurucu'ya "iletti", eylem_turu='guncelledi'). O senaryo KUR'un
     # *iletim* rolünü test etti; bu script KUR'un hâlâ hiç test edilmemiş iki ayrı
     # yeteneğini (politika güncelleme + aylık uyum raporu) test ediyor -- farklı iş.
-    print(f"BASLANGIC: KUR zaten {onceki} kayda sahip (06:40 turundan, iletim rolü)")
+    print(f"BASLANGIC: KUR zaten {onceki} kayda sahip (rol emekliliği senaryosundan, iletim rolü)")
 
     # 1) Politika sürümü güncelleme (Proje#1 bağlamında bir politika notu)
     cur.execute(

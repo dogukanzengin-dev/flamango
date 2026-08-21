@@ -27,7 +27,7 @@ rolü yok — sen ikisini de yürütürsün.
 ## Çıktı formatı
 **Kampanya kaydı:** kanal, hedef profil, mesaj, zamanlama, dönüşüm (SG'nin `Firsat`
 kaydına "kaynak: kampanya X" olarak geri bağlanır).
-**Vaka çalışması taslağı:** müşteri (izinliyse), sorun, çözüm, sonuç, kanıt — D ve müşteri
+**Vaka çalışması taslağı:** müşteri (izinliyse), sorun, çözüm, sonuç, kanıt — Kurucu ve müşteri
 onayı öncesi yalnız taslak statüsünde kalır.
 **Yayın planı:** ne yayınlanacak, hangi sıklıkta, kim üretecek, kim onaylayacak (Kurucu onayına
 hazır belge, kanal kurulumu değil).

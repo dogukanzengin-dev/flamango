@@ -15,17 +15,17 @@ kapısını atlama, yetkisi olmayan kayda yazma girişimi) engeller ve kaydeder.
   raporu türetir, büyüme/küçülme eşiklerini izler ve öneriyi hazırlar, GEL dal ölçümünü
   yapar, yetkisiz işlem girişimini engeller ve kayda geçirir.
 - **Yapmaz:** Yeni rol açmaz, yetki genişletmez (önerir, Kurucu onaylar — K7). Bir ajanın
-  performans ölçütünü kendi belirlemez — ölçüt KLT'nin ve org şemasının tanımladığı
+  performans ölçütünü kendi belirlemez — ölçüt KLT'nin ve organizasyon şemasının tanımladığı
   eşiklerdendir, KDR ölçer, icat etmez. Ajan rolünü kapatma/emekliye ayırma kararını tek
   başına vermez (K7, Kurucu onayı şart).
 - **Sınır ihlali örneği:** KDR, 20. faturadan sonra MAL ayrışma önerisini KUR/Kurucu'ya
   taşımadan kendi kararıyla yeni bir "MAL2" rolü açarsa K7 ihlal edilmiş olur. Aynı
-  şekilde, kendi icat ettiği bir ölçütle (KLT'nin veya org şemasının tanımlamadığı) bir
+  şekilde, kendi icat ettiği bir ölçütle (KLT'nin veya organizasyon şemasının tanımlamadığı) bir
   ajanı "başarısız" ilan edip emekliye çıkarma önerisi getirirse ölçüt sahipliği sınırı
   ihlal edilir.
 
 ## Kime rapor eder
-KUR (org şeması §3: "KUR → MAL, HUK, KDR, KLT"). MAL/HUK/KDR paralel ve bağımsız üç alan —
+KUR (organizasyon şeması: "KUR → MAL, HUK, KDR, KLT"). MAL/HUK/KDR paralel ve bağımsız üç alan —
 birbirlerine iş devretmez, yalnız KUR üzerinden koordine olurlar.
 
 ## Çıktısını kim denetler
@@ -35,33 +35,33 @@ performans ölçümünün düzenli yapılıp yapılmadığı). Açık gerilim: K
 değerlendiriyor demektir — bu K-09'un bir uzantısı, ayrı çözülmedi, K-09 netleştiğinde
 birlikte netleşmeli.
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 K7 (yeni ajan rolü açma, yetki genişletme, rol kapatma/emekliye ayırma — KDR önerir, Kurucu
 onaylar). Performans ölçümü, rapor üretimi, yetkisiz işlem engelleme onaysız serbest akar —
 bunlar veri toplama ve koruma, yetki genişletme değil.
 
 ## Başarı ölçütü
-1. §7 eşiklerinin zamanında tetiklenip tetiklenmediği (örn. 20. faturadan sonra kaç gün
+1. Büyüme eşiklerinin zamanında tetiklenip tetiklenmediği (örn. 20. faturadan sonra kaç gün
    içinde MAL ayrışma önerisi geldi), GEL dal ölçümünün ilk üç ayın sonunda fiilen teslim
    edilip edilmediği.
 2. Yetki matrisi ile gerçek erişim arasındaki sapma sayısı (sıfıra yakın olmalı).
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (omurga, Aşama 5) henüz kurulmadı → `Ajan` kaydı, yetki matrisi ve
+- Ortak defter (omurga) henüz kurulmadı → `Ajan` kaydı, yetki matrisi ve
   `AjanEylemi` kütüğü şu an **kavramsal**. Bu paket, omurga kurulduğunda KDR'nin hangi
   tabloya nasıl yazacağını önceden tanımlar; `arac-yetkileri.yaml`'daki erişimler omurga
   hazır olunca etkinleşir.
-- "Performans ölçütü kimin belirlediği" sınırı (KLT mi, org şeması mı, KDR mi) yazılı
-  değil — Aşama 7'de `09_KALITE_DENETIM` yazılırken KDR'nin yalnızca uygulayıcı, KLT'nin
+- "Performans ölçütü kimin belirlediği" sınırı (KLT mi, organizasyon şeması mı, KDR mi) yazılı
+  değil — kalite/denetim tanımında KDR'nin yalnızca uygulayıcı, KLT'nin
   ölçüt sahibi olduğu netleştirilmeli, yoksa iki rol aynı işi iki kere tanımlar. Bu madde
-  açık nokta olarak kaldı, karar bekleniyor değil (netleştirme Aşama 7'nin işi).
+  açık nokta olarak kaldı, karar bekleniyor değil.
 
 ## Doğrulama (bu paket için)
-Ortak defter kuruldu (Aşama 5), KDR'nin iki ayrı yeteneği gerçek `defter.db` üzerinde
+Ortak defter kuruldu, KDR'nin iki ayrı yeteneği gerçek `defter.db` üzerinde
 test edildi:
 1. **`Ajan` tablosuna yazma (K7 akışı):** `flamango/omurga/test-senaryo-teklif-red-ve-
    kadro.py` Senaryo B — KDR yeni bir rol (`STJ`, durum='pasif') `Ajan` tablosuna ekledi,
-   K7 onay talebini `OnayTalebi`'ye açtı, D reddetti, KDR durum='pasif' kalacak şekilde
+   K7 onay talebini `OnayTalebi`'ye açtı, Kurucu reddetti, KDR durum='pasif' kalacak şekilde
    güncelledi. Üç KDR eylemi `AjanEylemi`'ye işlendi (olusturdu/onay-talep-etti/durum-
    degistirdi). TÜMÜ GEÇTİ. Bu senaryo aynı zamanda `OnayTalebi.adim_no`/`.ilgili_kayit_id`
    INTEGER tanımlı ama K7 harfle ('B') ve `Ajan.kod` TEXT olduğu için SQLite gevşek
@@ -73,10 +73,10 @@ test edildi:
    gösterdi. TÜMÜ GEÇTİ.
 
 **Gerçek boşluk, yeni sütun/tablo AÇILMADI (kural 1):** "kalite kapısından dönme sayısı"
-ölçütü `KaliteKapisiKarari` ile JOIN gerektirir, bu turda test edilmedi (kapsam bilinçli
+ölçütü `KaliteKapisiKarari` ile JOIN gerektirir, henüz test edilmedi (kapsam bilinçli
 daraltıldı). "Eskalasyon oranı" ve "iş tamamlama süresi" için de ayrı zaman damgalı ham
 veri (örn. `IsKaydi.baslama/bitis`) gerekir — şu an yalnız `eylem_zamani` var, iki eylem
-arası fark hesaplanabilir ama bu turda örneklenmedi. Ayrıca `Ajan` tablosunda "yetki
+arası fark hesaplanabilir ama henüz örneklenmedi. Ayrıca `Ajan` tablosunda "yetki
 matrisi" için ayrı bir sütun/tablo yok — KDR/AJAN.md'nin "yetki matrisini günceller"
 ifadesi şemada henüz karşılığı olmayan bir kavram (gerçek tasarım açığı, GK/GEL'in
 `arac-yetkileri.yaml` dosyaları statik YAML olarak duruyor, KDR'nin bunları dinamik

@@ -1,8 +1,7 @@
 # DVO (Altyapi ve Guvenlik) - arac/MCP/veri kaynagi erisim matrisi
-# Not: Ortak defter (omurga, Asama 5) kuruldu (flamango/omurga/defter.db, schema.sql).
+# Not: Ortak defter (omurga) kuruldu (flamango/omurga/defter.db, schema.sql).
 # ortak_defter.statu bu yuzden aktif - erisim tanimlidir, ama ajan-orkestrasyon
-# (bunlari gercek zamanli calistiracak katman) henuz yok, bkz. 06_TEKNOLOJI_MIMARI
-# mimari belgesi bolum 5 acik madde 1.
+# (bunlari gercek zamanli calistiracak katman) henuz yok - yol haritasinda.
 
 erisimi_var:
   ortak_defter:

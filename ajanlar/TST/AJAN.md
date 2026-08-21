@@ -14,7 +14,7 @@ Başarısızsa somut, tekrar üretilebilir hata tanımıyla kaydı GEL'e döndü
   (GEL'in işi). Teslim onayı vermez (TSY + K4'te Kurucu'nun işi). Kaydı bir sonraki aşamaya
   ilerletmez (TSY'nin işi) — yalnız test sonucunu yazar.
 - **Sınır ihlali örneği:** TST bir hatayı kendi düzeltip "geçti" yazarsa süreç kırılır —
-  bağımsızlık kaybolur, TST kendi işini denetlemiş olur (org şeması §3 kuralına aykırı).
+  bağımsızlık kaybolur, TST kendi işini denetlemiş olur (organizasyon şeması kuralına aykırı).
 
 ## Kime rapor eder
 TSY (doğrudan). Bulgu doğrudan GEL'e gitmez — TSY üzerinden atanır. Bkz. TST.md rapor satırı.
@@ -24,7 +24,7 @@ KLT (Kalite Kapısı) — test kaydının süreç uygunluğuna bakar (test atlan
 İçerik/teknik doğruluğa KLT karışmaz. TST'nin geçirdiği ama üretimde/müşteride sorun çıkan
 işler ayrıca izlenir — bu TST'nin gevşek çalıştığının işaretidir (bkz. başarı ölçütü).
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 Yok. Rutin geçti/başarısız kararı onaysız serbest akar (TST.md ile tutarlı — her kapı
 şirketi yavaşlatır kuralı).
 
@@ -34,11 +34,11 @@ Yok. Rutin geçti/başarısız kararı onaysız serbest akar (TST.md ile tutarl�
 2. Geri çevirme→düzeltme döngüsünün ortalama süresi — uzarsa TSY'ye/GK'ya eskalasyon sinyali.
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (omurga, Aşama 5) henüz kurulmadı → `Test` ve `Is` tabloları şu an
+- Ortak defter (omurga) henüz kurulmadı → `Test` ve `Is` tabloları şu an
   **kavramsal**. Bu paket, omurga kurulduğunda TST'nin hangi tabloya nasıl yazacağını
   önceden tanımlar; `arac-yetkileri.yaml`'daki erişimler omurga hazır olunca etkinleşir.
 - Test ortamı ve verisi: DVO'nun "ortam ve erişim kaydı" sorumluluğuna bağlı (TST.md
-  "Açık nokta" ile aynı — Aşama 5'te netleşecek, burada yeniden üretilmedi).
+  "Açık nokta" ile aynı — omurga tasarımında netleşecek, burada yeniden üretilmedi).
 
 ## Doğrulama (bu paket için)
 Uçtan uca test EDİLDİ: `flamango/omurga/uctan-uca-test.py`, gerçek `defter.db`. GEL'in

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FLAMANGO ortak defter — Senaryo C: rol emekliliği (K7'nin ters yönü).
 
-09_KALITE_DENETIM/01-...-emeklilik.md §5 mekanizmasının uçtan uca denemesi — daha önce
+Rol emekliliği mekanizmasının uçtan uca denemesi — daha önce
 yalnızca K7'nin "yeni rol açma" yönü test-senaryo-teklif-red-ve-kadro.py Senaryo B'de
 denenmişti, "rol kapatma" yönü hiç çalıştırılmamıştı.
 
@@ -69,7 +69,7 @@ cur = con.execute(
         talep_eden_ajan, durum, olusturma_zamani)
         VALUES (?,?,?,?,?,?,?)""",
     ("Ajan", HEDEF_ROL, "B", f"{HEDEF_ROL} rolü için emeklilik önerisi — 2 ardışık KLT "
-     "'dondu' kararı (09_KALITE_DENETIM §5 mekanizması, K-08 sayısal eşiği henüz "
+     "'dondu' kararı (emeklilik mekanizması; K-08 sayısal eşiği henüz "
      "kararlaştırılmadı, bu test eşiği 2 varsayıyor)",
      "KDR", "bekliyor", NOW),
 )
@@ -96,10 +96,10 @@ if before is None:
     hata_sayisi += 1
 else:
     if before[0] != "aktif":
-        print(f"UYARI: {HEDEF_ROL} zaten '{before[0]}' durumunda (beklenen: aktif) — önceki turdan artık olabilir")
+        print(f"UYARI: {HEDEF_ROL} zaten '{before[0]}' durumunda (beklenen: aktif) — önceki çalıştırmadan artık olabilir")
     con.execute("UPDATE Ajan SET durum='pasif' WHERE kod=?", (HEDEF_ROL,))
     # NOT: AjanEylemi.ajan_kod, Ajan(kod) FK'sine bağlı — 'Kurucu' bir Ajan kaydı değil, bu
-    # yüzden Kurucu'nun kararı doğrudan "D" kod'uyla loglanamıyor (test-senaryo-teklif-red-
+    # yüzden Kurucu'nun kararı doğrudan kendi adıyla loglanamıyor (test-senaryo-teklif-red-
     # ve-kadro.py Senaryo B'de de aynı sebeple Kurucu'nun reddi KDR üzerinden loglanmıştı,
     # bu script aynı deseni izliyor). Kurucu'nun kararı zaten OnayTalebi.karar_veren='Kurucu'
     # alanında ayrıca ve doğru şekilde kayıtlı — bilgi kaybı yok, yalnız AjanEylemi

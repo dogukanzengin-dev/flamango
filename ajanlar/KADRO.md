@@ -2,14 +2,14 @@
 
 Bu dosya `Ajan` ortak defter tablosunun (flamango/omurga/schema.sql) insan-okunur özetidir.
 İçerik yalnız rol/sorumluluk/rapor hattı/onay noktalarını özetler — **system prompt ve
-skill dosyalarının kendisi burada yoktur** (süreç kuralları talimatı). Ayrıntı için her rolün
-`flamango/ajanlar/<KOD>/AJAN.md` dosyasına, kaynağı için `01_ORGANIZASYON/rol-kartlari/<KOD>.md`
+skill dosyalarının kendisi burada yoktur** (bilinçli ayrım). Ayrıntı için her rolün
+`flamango/ajanlar/<KOD>/AJAN.md` dosyasına bakınız.
 
-16 rol, 16/16 paket tamamlandı (Aşama 4). Hepsi `durum=aktif`.
+16 rol, 16/16 paket tamamlandı. Hepsi `durum=aktif`.
 
-| Kod | Ad | Rapor eder | D (insan) onayı gereken adımlar | Skill dosyası |
+| Kod | Ad | Rapor eder | Kurucu onayı gereken adımlar | Skill dosyası |
 |---|---|---|---|---|
-| GK | Genel Koordinatör | D (doğrudan) | Yok (rutin serbest akar); çözülemeyen eskalasyon (2 tur sınırı) zorunlu Kurucu'ya gider | 1 |
+| GK | Genel Koordinatör | Kurucu (doğrudan) | Yok (rutin serbest akar); çözülemeyen eskalasyon (2 tur sınırı) zorunlu Kurucu'ya gider | 1 |
 | TİC | Ticaret Direktörü | GK | K2 (teklif/fiyat — Kurucu imzalar), K8 (yayın onayının dolaylı parçası) | 1 |
 | TES | Teslim Direktörü | GK | K4 (üretime çıkış/teslim — TSY+DVO hazırlar, TES gözetir, Kurucu onaylar) | 1 |
 | KUR | Kurumsal İşler Direktörü | GK | K3, K5, K6, K7'nin gözetim/koordinasyon tarafı (asıl imza/onay Kurucu'nundir) | 1 |
@@ -30,14 +30,12 @@ skill dosyalarının kendisi burada yoktur** (süreç kuralları talimatı). Ayr
 - **Çift bağ (kasıtlı):** DVO — günlük işte TES'e, güvenlik konusunda doğrudan KUR'a rapor
   eder. Çakışma çözümü ve gerekçe: `flamango/ajanlar/DVO/AJAN.md`.
 - **Paralel bağımsız üçlü:** MAL, HUK, KDR — hepsi KUR'a bağlı, birbirine iş devretmez.
-- **Ortak gövde + dal deseni:** GEL tek rol kartı/paket ama 4 beceri dalına ayrılır (dallar
+- **Ortak gövde + dal deseni:** GEL tek rol/paket ama 4 beceri dalına ayrılır (dallar
   görev tanımı değil beceri seti farkı olduğu için ayrı AJAN.md açılmadı).
 - **Denetleyen ≠ rapor edilen zinciri:** KLT, denetlediği TİC/TES hattına değil KUR'a rapor
   eder — çıkar çatışmasını yapısal olarak engellemek için (KLT.md gerekçesi).
 
 ## Kaynak ve doğrulama
 - Kaynak: her satır ilgili `flamango/ajanlar/<KOD>/AJAN.md` dosyasının "Kime rapor eder" ve
-  "İnsan (D) onayı gereken adımlar" bölümlerinden alındı (2026-08-16 03:35 turu).
-  ile birebir eşleşir.
-- 16 kayıt `flamango/omurga/defter.db` → `Ajan` tablosuna işlendi (bkz. ILERLEME.md,
-  bu turun kaydı). Doğrulama: `sqlite3 defter.db "SELECT COUNT(*) FROM Ajan;"` → 16.
+  "Kurucu onayı gereken adımlar" bölümleriyle birebir eşleşir.
+- 16 kayıt `flamango/omurga/defter.db` → `Ajan` tablosuna işlendi. Doğrulama: `sqlite3 defter.db "SELECT COUNT(*) FROM Ajan;"` → 16.

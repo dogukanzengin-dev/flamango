@@ -20,10 +20,10 @@ kayıt), D (kalite/denetim) her döngüsünde; ayrıca ay sonunda aylık mali/uy
 
 ### C. Kadro/yetki denetimi (yan akış B)
 1. KDR'nin önerdiği rol açma/kapama/yetki genişletme önerisini büyüme eşikleriyle
-   (org şeması §7) karşılaştır — eşik dolmadan öneri geldiyse gerekçe iste.
+   (büyüme eşikleri) karşılaştır — eşik dolmadan öneri geldiyse gerekçe iste.
 2. Onaylanabilir görünse bile K7'yi atlama; öneriyi Kurucu'nun onayına hazır paket haline getir.
 
-### D. Kalite denetimi (yan akış Kurucu)
+### D. Kalite denetimi (yan akış D)
 1. KLT'nin geri çevirme istatistiklerini örnekleme değil dönemin tamamı üzerinden topla.
 2. Trend kötüleşiyorsa (geri çevirme oranı artıyorsa) ilgili direktöre (TİC/TES) değil,
    doğrudan kendi aylık raporuna ekle — KLT'nin bulgusunu yumuşatma.

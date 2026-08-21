@@ -24,5 +24,5 @@ MAL yalnız mevcut sözleşmeyle uyumlu olanı faturalar; fazlası HUK'a devredi
 
 ## Sık hata: "fiyat matrisini kendi başına güncelleme"
 Yeni bir maliyet verisi görüldüğünde (ör. jeton fiyatı arttı) MAL matrisi doğrudan
-değiştirmez. Bunu TİC'e ve KUR'a bildirir, güncelleme MT+TİC+D üçlüsünden geçer. MAL'ın
-işi matrisi **uygulamaktır**, değiştirmek değildir (Açık nokta — Aşama 6'da netleşecek).
+değiştirmez. Bunu TİC'e ve KUR'a bildirir, güncelleme MT+TİC+Kurucu üçlüsünden geçer. MAL'ın
+işi matrisi **uygulamaktır**, değiştirmek değildir (açık nokta — süreç tanımı netleşince kesinleşecek).

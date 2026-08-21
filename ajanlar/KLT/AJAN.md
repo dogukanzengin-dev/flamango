@@ -25,12 +25,12 @@ engellenir (KLT.md ile aynı gerekçe, burada tekrar üretilmedi).
 
 ## Çıktısını kim denetler
 GK — geri çevirme oranını ve gerekçe kalitesini örnekleyerek izler. KLT'yi denetleyen ayrı
-bir rol yok; bu KLT.md'de açık zayıflık olarak işaretli (§8 madde 3), telafisi GK'nın
+bir rol yok; bu, bilinen bir açık zayıflıktır; telafisi GK'nın
 örnekleme denetimi ve K-08 emeklilik eşiği.
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 Rutin geçti/döndü kararı onaysız serbest akar. Yalnız **Kurucu'nun bir KLT kararını gerekçeyle
-geçersiz kılması** insan müdahalesi gerektirir (org şeması §3) — bu KLT'nin onay aldığı
+geçersiz kılması** insan müdahalesi gerektirir (organizasyon şeması) — bu KLT'nin onay aldığı
 değil, Kurucu'nun KLT'yi geçersiz kılabildiği tek yön; bu geçersiz kılma da kütüğe yazılır.
 
 ## Başarı ölçütü
@@ -40,8 +40,8 @@ değil, Kurucu'nun KLT'yi geçersiz kılabildiği tek yön; bu geçersiz kılma 
    diye işaretlediği oran düşük olmalı.
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (omurga, Aşama 5) kuruldu ve KLT'nin `KaliteKapisiKarari` yazma yetkisi
-  05:00 turunda gerçek kayıtla doğrulandı (bkz. Doğrulama bölümü) — **05:00 turunda gerçek
+- Ortak defter (omurga) kuruldu ve KLT'nin `KaliteKapisiKarari` yazma yetkisi
+  gerçek kayıtla doğrulandı (bkz. Doğrulama bölümü) — **gerçek
   bir kurulum eksiği bulundu ve düzeltildi:** `KaliteKapisiKarari` tablosu `schema.sql`'de
   tanımlıydı ama `defter.db`'de fiilen hiç oluşturulmamıştı (muhtemelen tablo, ilk
   `executescript` çalıştırıldıktan sonra şemaya eklenmiş ve db bir daha yeniden
@@ -49,16 +49,15 @@ değil, Kurucu'nun KLT'yi geçersiz kılabildiği tek yön; bu geçersiz kılma 
   `schema.sql` `defter.db`'ye yeniden uygulanarak (`IF NOT EXISTS`, veri kaybı yok, mevcut
   15 tablo etkilenmedi) düzeltildi.
 - Hangi kayıt tiplerinin hangi geçişlerinde KLT'nin devrede olacağı (her geçiş mi, yalnız
-  K1-K8 kritik onay kapıları mı) Aşama 5 somutlaşınca netleşecek; şimdilik "her durum
+  K1-K8 kritik onay kapıları mı) omurga tasarımı somutlaşınca netleşecek; şimdilik "her durum
   değişikliğinden önce" varsayımıyla ilerleniyor (TST paketiyle tutarlı, KLT.md "Açık nokta").
-- K-08 (emeklilik eşiği sayısal değeri) BEKLİYOR — `BEKLEYEN-KARARLAR.md`.
+- K-08 (emeklilik eşiği sayısal değeri) BEKLİYOR — Kurucu'nun bekleyen karar listesinde.
 
 ## Doğrulama (bu paket için)
-**05:00 turunda uçtan uca doğrulandı** (`flamango/omurga/test-senaryo-teslim-fatura-klt.py`,
+**Uçtan uca doğrulandı** (`flamango/omurga/test-senaryo-teslim-fatura-klt.py`,
 gerçek `defter.db` üzerinde, tablo düzeltmesinden sonra): KLT, TES'in yazdığı `Teslim`
 kaydı üzerine bir `KaliteKapisiKarari` kararı yazdı (`karar='gecti'`, gerekçe metinli,
 `karar_veren_ajan='KLT'`, `d_iptal_etti_mi=0`) — `SELECT` ile satır birebir doğrulandı.
 GEÇTİ. Not: şema, `karar='dondu'` iken gerekçenin boş olmasını veritabanı seviyesinde
 engellemiyor (yalnız `system-prompt.md`'deki kural düzeyinde) — bu bilinçli bir tasarım
-sınırı olarak kaydedildi, gerçek bir hata olmadığı için K açılmadı. Ayrıntı: `ILERLEME.md`
-05:00 turu.
+sınırı olarak kaydedildi, gerçek bir hata olmadığı için K açılmadı.

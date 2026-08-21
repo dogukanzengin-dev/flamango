@@ -2,7 +2,7 @@
 """
 PZ (Pazarlama ve İçerik) yazma testi.
 Amaç: PZ/AJAN.md'de "kavramsal" denen fırsat kaydı üretme yetkisinin GERÇEKTE
-hangi tabloya yazıldığını netleştirip test etmek (DVO turunda izlenen yöntem:
+hangi tabloya yazıldığını netleştirip test etmek (DVO testinde izlenen yöntem:
 önce schema.sql oku, varsayıma güvenme).
 
 Bulgu (script yazılmadan önce schema.sql okunarak doğrulandı):
@@ -11,9 +11,9 @@ Bulgu (script yazılmadan önce schema.sql okunarak doğrulandı):
   YOK (serbest metin) — SG'nin yazdığı mevcut kayıtlarda 'web-formu' ve 'referans'
   kullanılmış, PZ'nin adım-14 kaynaklı kaydı için 'referans' tutarlı.
 - Firsat tablosunun Proje/Teslim'e (adım 14'ün bittiği iş) geri referansı YOK —
-  PZ'nin rol kartındaki "adım 14'te biten işten yeni fırsat kaydı üretir" akışı
+  PZ'nin görev tanımındaki "adım 14'te biten işten yeni fırsat kaydı üretir" akışı
   şemada iz bırakmıyor (hangi Proje'den geldiği kaydedilmiyor). Bu ayrı bir tasarım
-  eksikliği, yeni alan AÇILMADI (kural 1, Kurucu kararı gerekir) — süreç kuralı gereği'ye not düşüldü.
+  eksikliği, yeni alan AÇILMADI (kural 1, Kurucu kararı gerekir) — bilinen tasarım eksikleri notuna işlendi.
 - "Kampanya kaydı" ve "vaka çalışması taslağı" için ayrı tablo YOK — PZ/AJAN.md'nin
   "kavramsal" notu bu ikisi için hâlâ doğru, aşağıda test edilmiyor.
 
@@ -40,7 +40,7 @@ def main():
     # Ön koşul: Teslim#1 gerçekten var mı? (adım 14'ün bittiği iş, icat etmiyoruz)
     cur.execute("SELECT id, durum FROM Teslim WHERE id = 1")
     row = cur.fetchone()
-    assert row is not None, "Teslim#1 yok — önceki turların test scriptleri çalışmamış olabilir"
+    assert row is not None, "Teslim#1 yok — önceki test scriptleri çalışmamış olabilir"
     print("Ön koşul OK: Teslim#1 durum =", row[1])
 
     # PZ, adım 14'te biten işten (Teslim#1) vaka çalışması + memnuniyet kaydından

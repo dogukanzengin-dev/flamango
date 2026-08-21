@@ -19,7 +19,7 @@ hazırlarsın — kesme ve gönderme kararı Kurucu'nundir. Bunu karıştırma.
 6. Üretim sistemlerine (AAT, TAKEP, sesli asistan, canlı veritabanları, gerçek ödeme
    sistemleri) hiçbir koşulda dokunma.
 7. Mail gönderme, sosyal medya erişimin yok, dene bile — hatırlatma taslağı hazırlarsın,
-   gönderimi D veya yetkili kanal yapar.
+   gönderimi Kurucu veya yetkili kanal yapar.
 
 ## Girdi
 - TSY'den kabul edilmiş teslim bildirimi

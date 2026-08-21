@@ -1,9 +1,13 @@
 # FLAMANGO
 
-**Yapay zeka ajanlarından oluşan bir şirket iskeleti.** 16 tanımlı rolüyle (koordinasyon,
-satış, hukuk, geliştirme, kalite, İK...) bir hizmet şirketinin tamamını ajan kadrosuyla
-modelleyen, ortak bir defter (SQLite) üzerinde çalışan açık kaynak çerçeve.
-
+**Bir yazılım/teknoloji hizmet şirketinin tamamını yapay zeka ajan kadrosuyla modelleyen
+açık kaynak iskelet.** FLAMANGO, proje bazlı iş üreten bir hizmet şirketinin bütün
+işleyişini — satış → teklif → sözleşme → geliştirme → test → teslim → fatura → tahsilat
+zincirini — 16 tanımlı rolden oluşan bir ajan kadrosuyla uçtan uca yürütmeyi hedefler.
+Hedeflenen model: tek bir insanın (Kurucu) yalnızca kritik onay kapılarında devreye
+girdiği, geri kalan tüm işleyişin ajanlarla yürüdüğü bir şirket. Ajanlar ortak bir
+defter (SQLite) üzerinde çalışır; her eylem iz bırakır, her kritik karar Kurucu onayına
+bağlanır.
 
 ## Ne var?
 
@@ -17,6 +21,36 @@ modelleyen, ortak bir defter (SQLite) üzerinde çalışan açık kaynak çerçe
 - **`iletisim/`** — kurucu-ajan haberleşmesi: onay kuyruğu, onay uygulama, günlük özet.
 - **`panel/`** — defteri okuyan basit izleme paneli (yerel web).
 - **`00-analiz/`, `testler/`** — tasarım notları, bilinen eksikler, senaryo testleri.
+
+## Organizasyon
+
+16 rol, üç direktörlük altında toplanır; tepede tek insan (Kurucu) vardır:
+
+```
+Kurucu (insan — kritik onay kapıları K1-K8)
+└── GK   Genel Koordinatör
+    ├── TİC  Ticaret Direktörü
+    │   ├── SG   Satış Geliştirme
+    │   ├── MT   Müşteri Temsilcisi
+    │   └── PZ   Pazarlama ve İçerik
+    ├── TES  Teslim Direktörü
+    │   ├── ÇM   Çözüm Mimarı
+    │   ├── TSY  Teslim Yöneticisi
+    │   │   ├── TST  Test
+    │   │   └── GEL  Geliştirici (4 dal)
+    │   └── DVO  Altyapı ve Güvenlik *
+    └── KUR  Kurumsal İşler Direktörü
+        ├── MAL  Mali İşler
+        ├── HUK  Sözleşme ve Uyum
+        ├── KDR  Kadro ve Yetki
+        └── KLT  Kalite Kapısı
+```
+
+\* **DVO çift bağlıdır (bilinçli tasarım):** günlük/teknik işte TES'e, güvenlik
+konularında doğrudan KUR'a rapor eder — güvenlik vetosu teslim baskısına ezdirilmez.
+
+Her rolün ayrıntılı görev tanımı kendi `ajanlar/<KOD>/AJAN.md` dosyasındadır; 16 rolün
+özet tablosu (rapor hatları, onay noktaları) `ajanlar/KADRO.md`'dedir.
 
 ## Hızlı başlangıç
 
@@ -50,8 +84,8 @@ Koşturucu [LiteLLM](https://github.com/BerriAI/litellm) üzerinden çalışır:
 ## Tasarım ilkeleri
 
 1. **İnsan onay kapıları:** Fiyat, sözleşme, fatura gibi kararlar ajanlarda değil,
-   kurucudadır (belgelerde "D" olarak geçer — şirket sahibini temsil eder). 8 onay
-   kapısı (K1-K8) tanımlıdır; ajanlar bu kapıları kendi başına geçemez.
+   kurucudadır. 8 onay kapısı (K1-K8) tanımlıdır; ajanlar bu kapıları kendi başına
+   geçemez.
 2. **Sorumluluk sınırları:** Her ajanın "yapar / yapmaz / sınır ihlali örneği" üçlüsü
    yazılıdır; eskalasyon 2 tur kuralıyla yukarı taşınır, sessizce bekletmek yasaktır.
 3. **Tek gerçek kaynak:** Bütün iş, ortak defterdeki kayıtlar üzerinden yürür; ajan

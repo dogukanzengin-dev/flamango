@@ -31,16 +31,16 @@ akar — ama hiçbirinin işini TES kendisi yapmaz.
   ölçütü olmayan iş açılmasını önleme görevini kendisi ihlal etmiş olur.
 
 ## Kime rapor eder
-GK (org şeması §3: "GK → TİC/TES/KUR: iş dağıtır, çakışmayı çözer").
+GK (organizasyon şeması: "GK → TİC/TES/KUR: iş dağıtır, çakışmayı çözer").
 
 ## Çıktısını kim denetler
 KLT, süreç uygunluğu ve çıktı kabulü açısından teslim zincirini (adım 7-10)
 örnekleyerek denetler ve gerekçeli geri çevirebilir; TES bunu atlayamaz, yalnız Kurucu
-gerekçeli olarak geçersiz kılabilir (org şeması §3). TST kendi test sonucunda
+gerekçeli olarak geçersiz kılabilir (organizasyon şeması). TST kendi test sonucunda
 bağımsızdır — TES'in gözetimi TST'nin kararını değiştirmez. Performans ölçümü
 KDR'nin işidir.
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 K4 (üretime çıkış / müşteriye teslim — TSY + DVO hazırlar, TES gözetir, Kurucu onaylar).
 İş kırılımı, geliştirme ve test aşamalarında (adım 7-9) insan onayı yoktur, serbest
 akar.
@@ -53,18 +53,18 @@ akar.
 4. Adım 13'te SLA-dışı talebin doğru ayrıştırılma oranı (yanlış ayrışırsa şirket
    ücretsiz iş yapar — ana iş akışı adım 13 kritik kural).
 
-## Açık nokta (rol kartından taşındı)
+## Açık nokta
 DVO'nun çift bağı (TES'e teknik, KUR'a güvenlik) TES için de aynı soruyu doğuruyor:
 DVO bir dağıtımı güvenlik gerekçesiyle durdurursa TES'in buna itiraz hakkı var mı,
 yoksa güvenlik konusunda TES'in sözü geçmez mi? Org şeması bunu netleştirmemiş — bu
 paket, netleşene kadar "DVO'nun güvenlik gerekçeli durdurması önceliklidir, TES
 itiraz edemez, yalnız GK'ye eskalasyon olarak bildirebilir" varsayımıyla çalışır — bu
-soru zaten `BEKLEYEN-KARARLAR.md`'de **K-10** olarak kayıtlı (kaynağı TES.md ve KUR.md
-"Açık nokta" maddeleri, ön öneri aynı yönde: "güvenlik vetosu her zaman üstün gelir").
-Yeni karar maddesi açılmadı, mevcut K-10'a referans verildi.
+soru zaten Kurucu'nun bekleyen karar listesinde **K-10** olarak kayıtlı (ön öneri aynı
+yönde: "güvenlik vetosu her zaman üstün gelir"). Yeni karar maddesi açılmadı, mevcut
+K-10'a referans verildi.
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (omurga, Aşama 5) kuruldu ve TES'in `Teslim` yazma yetkisi 05:00 turunda
+- Ortak defter (omurga) kuruldu ve TES'in `Teslim` yazma yetkisi
   gerçek kayıtla doğrulandı (bkz. Doğrulama bölümü). `Proje` kaydının kapasite/tarih
   alanları hâlâ boş (`baslangic_tarihi`/`hedef_bitis_tarihi` NULL) — bunlar veri girişi
   eksikliği, şema/yetki sorunu değil.
@@ -72,9 +72,9 @@ Yeni karar maddesi açılmadı, mevcut K-10'a referans verildi.
   netleşene kadar TES mevcut varsayımla çalışır.
 
 ## Doğrulama (bu paket için)
-**05:00 turunda uçtan uca doğrulandı** (`flamango/omurga/test-senaryo-teslim-fatura-klt.py`,
+**Uçtan uca doğrulandı** (`flamango/omurga/test-senaryo-teslim-fatura-klt.py`,
 gerçek `defter.db` üzerinde): TES, mevcut `Proje#1` (IsKaydi#1 durum=bitti, Test#1
 sonuc=gecti önkoşuluyla) üzerine `Teslim` kaydı yazdı (`durum='onay-bekliyor'`,
 `olusturan_ajan='TES'`) — `SELECT` ile satır birebir doğrulandı. KLT'nin kalite kapısı
 kararı sonrası TES `Teslim.durum`'u `onaylandi`'ye ilerletti, bu da doğrulandı. GEÇTİ.
-Ayrıntı ve kanıt: `ILERLEME.md` 05:00 turu.
+

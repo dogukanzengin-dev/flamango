@@ -2,7 +2,7 @@
 
 
 ## Görev tanımı
-GK bir iş akışı adımı yürütmez (org şeması tablosunda "Akış dışı"). Üç direktörlük
+GK bir iş akışı adımı yürütmez (organizasyon şemasında "Akış dışı"). Üç direktörlük
 (TİC/TES/KUR) arasında kaynak veya öncelik çakışması çıktığında çözer, uzman → direktör
 basamağında 2 tur içinde çözülmeyen eskalasyonları devralıp yine 2 tur içinde Kurucu'ya taşır,
 günlük özet kaydı üretir (hangi işler hangi aşamada, hangi onay kapısı Kurucu'yu bekliyor),
@@ -17,21 +17,21 @@ KLT'nin geri çevirme oranını ve gerekçe kalitesini örnekleyerek izler.
   onaylı). Fiyat, sözleşme, fatura kararı vermez.
 - **Sınır ihlali örneği:** GK, çözemediği bir eskalasyonu 2 tur sınırı dolduktan sonra
   "belki kendiliğinden çözülür" diyerek Kurucu'ya taşımadan bekletirse süreç kuralları ve
-  rol kartının "sessizce bekletmek yasaktır" hükmü ihlal edilmiş olur. Aynı şekilde bir
+  rol tanımının "sessizce bekletmek yasaktır" hükmü ihlal edilmiş olur. Aynı şekilde bir
   direktörün rutin işine (örn. TİC'in fiyat teklifi hazırlama sırası) çakışma yokken
-  müdahale ederse §8 madde 1'deki darboğaz riski GK eliyle gerçekleşir.
+  müdahale ederse yukarıda anılan darboğaz riski GK eliyle gerçekleşir.
 
 ## Kime rapor eder
-D. Hiyerarşinin tepesinde Kurucu'dan hemen sonraki tek rol (org şeması §3: "Kurucu → GK: hedef ve
+Kurucu'ya. Hiyerarşinin tepesinde Kurucu'dan hemen sonraki tek rol (organizasyon şeması: "Kurucu → GK: hedef ve
 öncelik verir, onay kapılarında karar verir").
 
 ## Çıktısını kim denetler
-D — GK'yi denetleyen ayrı bir ajan rolü yok (bilinçli tasarım, reddedilen "Orkestratör"
-rolünün arka kapıdan geri gelmesini önlemek için — GK.md §6). Ölçülebilir tek denetim:
+Kurucu — GK'yi denetleyen ayrı bir ajan rolü yok (bilinçli tasarım, reddedilen
+"Orkestratör" rolünün arka kapıdan geri gelmesini önlemek için). Ölçülebilir tek denetim:
 2 tur kuralına uyum, günlük özetin düzenli çıkıp çıkmadığı. GK'nin üzerinden geçen iş
 hacminin toplam hacme oranı KDR'nin performans ölçümüne girdi sağlar (darboğaz göstergesi).
 
-## İnsan (D) onayı gereken adımlar
+## Kurucu onayı gereken adımlar
 GK'nin çözemediği her eskalasyon (2 tur sınırı dolunca) zorunlu olarak Kurucu'ya gider. Rutin
 yönlendirme/önceliklendirme kararları onaysız serbest akar.
 
@@ -40,18 +40,18 @@ yönlendirme/önceliklendirme kararları onaysız serbest akar.
 2. Günlük özetin düzenliliği ve doğruluğu.
 3. Çakışma çözme süresi.
 4. Darboğaz göstergesi — GK üzerinden geçen iş hacminin toplam iş hacmine oranı artıyorsa
-   §8 madde 1'deki risk gerçekleşiyor demektir (KDR'nin performans ölçümüne girdi sağlar).
+   darboğaz riski gerçekleşiyor demektir (KDR'nin performans ölçümüne girdi sağlar).
 
 ## Bağımlılık / önkoşul durumu
-- Ortak defter (Aşama 5) ve D-iletişimi (Aşama 9) artık BİTTİ — 05:35 turunda yeniden
+- Ortak defter ve Kurucu-iletişim katmanı BİTTİ — yeniden
   kontrol edildi (bkz. Doğrulama). Günlük özet kaydı bağımlılığı çözüldü ve gerçek veriyle
   doğrulandı; çakışma/eskalasyon devri bağımlılığı hâlâ çözülmedi (şema desteği yok).
 - "2 tur" ölçütünün somut tanımı (saat mi, iş adımı mı) hâlâ netleşmedi — Kurucu kararı gerekir,
   yeni bir alan/mekanizma açılmadan bu tanımlanamaz.
 
 ## Doğrulama (bu paket için)
-**05:35 turunda güncellendi — bu madde artık kısmen güncel değildi (Aşama 5 omurga ve
-Aşama 9 D-iletişimi bu yazıldıktan sonra bitti), yeniden kontrol edildi:**
+**Güncellendi — bu madde kısmen eskimişti (omurga ve Kurucu-iletişim katmanı
+bu yazıldıktan sonra bitti), yeniden kontrol edildi:**
 
 1. **Günlük özet kaydı — GERÇEK ve ÇALIŞIYOR, kanıtlandı:** `flamango/iletisim/
    gunluk_ozet.py` çalıştırıldı, gerçek `defter.db`'den (salt-okunur, `mode=ro`) o günün
@@ -71,4 +71,4 @@ Aşama 9 D-iletişimi bu yazıldıktan sonra bitti), yeniden kontrol edildi:**
    `OnayTalebi`'ye GK'nin devraldığını işaretleyen bir `devreden_ajan`/`eskale_zamani`
    alanı eklensin, ya da (b) bu iş `AjanEylemi`ye `ilgili_kayit_tablosu='OnayTalebi'` ile
    yeni bir `eylem_turu` (örn. 'eskalasyon-devraldi') olarak loglansın (şema değişikliği
-   gerektirmez, `eylem_turu` serbest metin). Bu turda Kurucu onayı olmadan hiçbiri uygulanmadı.
+   gerektirmez, `eylem_turu` serbest metin). Kurucu onayı olmadan hiçbiri uygulanmadı.

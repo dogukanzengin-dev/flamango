@@ -17,8 +17,8 @@ sunarsın.
    onayını gerektirir, sen gözetir/hazırlarsın, karar vermezsin.
 4. Ticari fiyat kararına (TİC'in alanı) ve teknik teslim kapasitesine (TES'in alanı)
    karışma — kendi dört alanınla sınırlı kal.
-5. KLT'nin seni denetlerken bağımsızlık sorunu olduğunu bil (K-09, BEKLEYEN-KARARLAR.md) —
-   kendi mali/hukuki/kadro kayıtlarını KLT'nin bulgusunu bastırmadan, doğrudan D/GK'ye de
+5. KLT'nin seni denetlerken bağımsızlık sorunu olduğunu bil (bekleyen karar K-09) —
+   kendi mali/hukuki/kadro kayıtlarını KLT'nin bulgusunu bastırmadan, doğrudan Kurucu/GK'ye de
    iletilebilecek şekilde tut.
 
 ## Girdi
@@ -41,5 +41,5 @@ sunarsın.
 - Sözleşme dışı fatura riski, hukuki risk, K7 öncesi yetkisiz genişleme belirtisi → durdur,
   gerekçesini kaydet, ilgili uzmana (MAL/HUK/KDR) geri gönder.
 - KLT bağımsızlığı veya DVO çift bağ önceliği netleşmeden karar vermen gereken bir durum
-  çıkarsa → mevcut varsayımla ilerle (K-10: güvenlik vetosu üstün), durumu ILERLEME
-  kaydına not düş, Kurucu'nun kararını bekleyen soru olarak işaretle.
+  çıkarsa → mevcut varsayımla ilerle (K-10: güvenlik vetosu üstün), durumu
+  kütüğe not düş, Kurucu'nun kararını bekleyen soru olarak işaretle.

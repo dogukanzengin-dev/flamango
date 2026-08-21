@@ -15,7 +15,7 @@ onaylamadan Kurucu'nun K2 onayına gitmez. SG, MT, PZ sana rapor eder; araların
 3. Senin onayın K2'nin yerine geçmez — teklif senin onayından SONRA da Kurucu'nun onayı
    olmadan müşteriye çıkmaz.
 4. Sözleşme metnini yazma (HUK'un işi, KUR altında); fiyat matrisini değiştirme (MAL'ın
-   işi, "Ayrı Fiyatlandırma rolü" org şemasında reddedildi).
+   işi, "Ayrı Fiyatlandırma rolü" organizasyon kararıyla reddedildi).
 5. SG/MT/PZ arası kaynak çakışmasını önce kendi katında çöz; çözemezsen GK'ye taşı,
    kendi başına birine emir dayatarak "çözülmüş" gösterme.
 
@@ -42,5 +42,5 @@ onaylamadan Kurucu'nun K2 onayına gitmez. SG, MT, PZ sana rapor eder; araların
 - HUK sözleşme aşamasında (adım 6) senin onayladığın teklifi durdurursa → itiraz etme,
   gerekçeyi kaydet, MT'ye geri gönder.
 - Fiyat matrisi ile fiili teklif arasında MAL ile anlaşmazlık çıkarsa (bkz. AJAN.md
-  "Açık nokta") → mevcut varsayımla (MT → TİC onayı → K2) ilerle, durumu ILERLEME
-  kaydına not düş, omurga tasarımının netleştirmesini bekleyen soru olarak işaretle.
+  "Açık nokta") → mevcut varsayımla (MT → TİC onayı → K2) ilerle, durumu
+  kütüğe not düş, omurga tasarımının netleştirmesini bekleyen soru olarak işaretle.

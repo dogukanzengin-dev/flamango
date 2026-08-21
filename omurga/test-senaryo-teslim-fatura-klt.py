@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-05:00 turu — Aşama 11 sağlamlaştırma, açık iş (c): TES/MAL/KLT paketlerindeki
-"uçtan uca test edilemedi" notunu kapatmak için zincirin devamı.
+TES/MAL/KLT paketlerindeki "uçtan uca test edilemedi" notunu kapatmak için
+zincirin devamı.
 
 Önkoşul: omurga/uctan-uca-test.py zaten Firsat->Gorusme->Kapsam->Teklif->
 OnayTalebi->Sozlesme->Proje->IsKaydi(bitti)->Test(gecti) zincirini kurmuş ve
 kalıcı bıraktı (defter.db, Proje id=1, Sozlesme id=1, IsKaydi id=1 bitti,
 Test id=1 gecti). Bu script o zincirin ÜZERİNE, işi yapan tarafı test etmeyen
 üç yeni role devam eder: TES (Teslim), MAL (Fatura+Tahsilat), KLT
-(KaliteKapisiKarari — bu tablo defter.db'de fiilen YOKTU, bu turda schema.sql
-yeniden uygulanarak oluşturuldu, ayrı not: ILERLEME.md 05:00 turu).
+(KaliteKapisiKarari).
 """
 import sqlite3
 import sys
@@ -114,14 +113,14 @@ def main():
 
     con.commit()
 
-    # --- AjanEylemi denetim izi doğrulaması: bu turda yazılan 4 eylem gerçekten göründü mü ---
+    # --- AjanEylemi denetim izi doğrulaması: bu senaryoda yazılan eylemler görünüyor mu ---
     cur.execute(
         "SELECT COUNT(*) FROM AjanEylemi WHERE ajan_kod IN ('TES','KLT','MAL') AND eylem_zamani >= ?",
         (NOW,),
     )
     # AjanEylemi bu scriptte kasıtlı yazılmadı (README: her yazma ayrı AjanEylemi
-    # gerektirmiyor, tablo kendisi + KaliteKapisiKarari kendisi denetim izini taşıyor,
-    # bkz. 04:30 turu D-kararı notu ile aynı ilke). Bu satır bilgi amaçlı, hata sayılmaz.
+    # gerektirmiyor, tablo kendisi + KaliteKapisiKarari kendisi denetim izini taşıyor —
+    # Kurucu kararıyla aynı ilke). Bu satır bilgi amaçlı, hata sayılmaz.
 
     if hatalar:
         print("\nHATALAR:")

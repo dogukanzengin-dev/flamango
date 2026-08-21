@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 DVO (Altyapı ve Güvenlik) yazma testi.
-Amaç: DVO'nun rol kartında/AJAN.md'de "kavramsal" denen dağıtım/güvenlik bulgusu
+Amaç: DVO'nun AJAN.md'sinde "kavramsal" denen dağıtım/güvenlik bulgusu
 kaydının GERÇEKTE hangi tabloya yazıldığını netleştirip test etmek.
 
 Bulgu (bu script yazılmadan önce schema.sql okunarak doğrulandı):
 - DVO'ya özel bir tablo YOK.
-- AjanEylemi tablosu var ama "detay JSON" alanı YOK (önceki turların notu yanlıştı) —
+- AjanEylemi tablosu var ama "detay JSON" alanı YOK —
   sütunlar: id, ajan_kod, eylem_zamani, eylem_turu, ilgili_kayit_tablosu,
   ilgili_kayit_id, aciklama (düz metin).
 - AjanEylemi mevcut BİR kayda (ör. Teslim) bağlı olay geçmişi tutar, DVO'nun
@@ -38,7 +38,7 @@ def main():
     # Ön koşul: Teslim#1 gerçekten var mı? (icat etmiyoruz, mevcut kaydı kullanıyoruz)
     cur.execute("SELECT id, durum FROM Teslim WHERE id = 1")
     row = cur.fetchone()
-    assert row is not None, "Teslim#1 yok — önceki turun test-senaryo-teslim-fatura-klt.py'si çalışmamış olabilir"
+    assert row is not None, "Teslim#1 yok — test-senaryo-teslim-fatura-klt.py çalışmamış olabilir"
     print("Ön koşul OK: Teslim#1 durum =", row[1])
 
     # Senaryo A: DVO güvenlik denetimini GEÇİRİR, dağıtım kaydı yazılır.
@@ -76,7 +76,7 @@ def main():
             1,
             "GÜVENLİK VETOSU (test amaçlı, gerçek bulgu değil): dış bağımlılık "
             "taramasında örnek bir sızıntı tespiti simüle edildi, dağıtım durduruldu. "
-            "Bu eylem Kurucu onayı GEREKTİRMEZ (rol kartı: 'bir onay talebi değil'); "
+            "Bu eylem Kurucu onayı GEREKTİRMEZ ('bir onay talebi değil'); "
             "kütüğe yazıldı, TES/GK/Kurucu'ya bilgi verilmesi gerekiyor (o adım bu script "
             "kapsamında değil, iletisim/ akışına aittir).",
         ),
