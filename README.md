@@ -93,9 +93,15 @@ Koşturucu [LiteLLM](https://github.com/BerriAI/litellm) üzerinden çalışır:
 
 ## Durum ve yol haritası
 
-Bu ilk sürüm **tek ajanla sohbet + ortak defter** deneyimi sunar. Ajanların birbirine
-iş devrettiği tam orkestrasyon katmanı yol haritasındadır; `00-analiz/04-bilinen-tasarim-
-eksikleri.md` dürüst eksik listesidir. Katkı memnuniyetle karşılanır.
+Ajanlar arası **iş devri zinciri sistemde tanımlı ve testlerle doğrulanmıştır**: satış →
+teklif → sözleşme → proje → geliştirme → test → teslim → fatura → tahsilat akışı ile 9 ayrı
+senaryo (eskalasyon, kalite kapısı, güvenlik vetosu, rol devri...) ortak defter üzerinde
+uçtan uca koşar ve tamamı geçer (`testler/omurga-testleri.sh`).
+
+Koşturucu bu sürümde ajanları **tek tek** çalıştırır: bir ajanı seçer, konuşur, ajan ortak
+deftere yazar. Bir ajanın çıktısını sıradaki ajana kendiliğinden aktaran canlı orkestratör
+döngüsü yol haritasındadır; `00-analiz/04-bilinen-tasarim-eksikleri.md` dürüst eksik
+listesidir. Katkı memnuniyetle karşılanır.
 
 ## Lisans
 
